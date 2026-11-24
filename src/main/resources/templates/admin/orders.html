@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Адмін — Замовлення')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('admin')}"></header>
+
+<main id="main-content" class="container">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div class="admin-tabs" role="navigation" aria-label="Розділи адміністрування">
+        <a th:href="@{/admin/products}" class="pill-btn">Товари</a>
+        <a th:href="@{/admin/orders}" class="pill-btn active">Замовлення</a>
+        <a th:href="@{/admin/promocodes}" class="pill-btn">Промокоди</a>
+    </div>
+
+    <div class="section-bar" style="margin-bottom:1rem">
+        <h1 class="section-heading" style="margin:0">
+            <span class="section-heading-accent">Обробка замовлень</span>
+        </h1>
+        <div class="pill-list">
+            <a th:href="@{/admin/orders}" class="pill-btn" th:classappend="${selectedStatus == null} ? ' active'">Усі</a>
+            <a th:each="st : ${statuses}"
+               th:href="@{/admin/orders(status=${st})}"
+               class="pill-btn"
+               th:classappend="${selectedStatus == st} ? ' active'"
+               th:text="${st.labelUk}">Статус</a>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th scope="col">Номер</th>
+                <th scope="col">Покупець</th>
+                <th scope="col">Дата</th>
+                <th scope="col">Сума</th>
+                <th scope="col">Оплата</th>
+                <th scope="col">Статус</th>
+                <th scope="col">Змінити статус</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="o : ${ordersPage.content}">
+                <td>
+                    <a th:href="@{/orders/{id}(id=${o.id})}" style="font-weight:800;color:var(--accent-strong)" th:text="${o.orderNumber}">PC-1</a>
+                </td>
+                <td>
+                    <div style="font-weight:700" th:text="${o.customerName}">Ім'я</div>
+                    <div class="form-hint" th:text="${o.customerEmail}">email</div>
+                </td>
+                <td th:text="${#temporals.format(o.createdAt, 'dd.MM.yyyy HH:mm')}">01.01.2026</td>
+                <td><strong th:text="${#numbers.formatDecimal(o.totalAmount, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</strong></td>
+                <td><span class="badge badge-neutral" th:text="${o.paymentStatusLabel}"></span></td>
+                <td>
+                    <span class="badge"
+                          th:classappend="${o.status.name() == 'COMPLETED' ? ' badge-ok' : (o.status.name() == 'CANCELLED' ? ' badge-danger' : ' badge-warn')}"
+                          th:text="${o.statusLabel}"></span>
+                </td>
+                <td>
+                    <div style="display:flex;gap:0.35rem;flex-wrap:wrap">
+                        <form th:if="${o.status.name() == 'NEW'}" th:action="@{/admin/orders/{id}/status(id=${o.id})}" method="post" style="margin:0">
+                            <input type="hidden" name="status" value="CONFIRMED">
+                            <button type="submit" class="btn btn-dark btn-sm">Підтвердити</button>
+                        </form>
+                        <form th:if="${o.status.name() == 'CONFIRMED'}" th:action="@{/admin/orders/{id}/status(id=${o.id})}" method="post" style="margin:0">
+                            <input type="hidden" name="status" value="SHIPPED">
+                            <button type="submit" class="btn btn-dark btn-sm">Відправити</button>
+                        </form>
+                        <form th:if="${o.status.name() == 'SHIPPED'}" th:action="@{/admin/orders/{id}/status(id=${o.id})}" method="post" style="margin:0">
+                            <input type="hidden" name="status" value="COMPLETED">
+                            <button type="submit" class="btn btn-primary btn-sm">Завершити</button>
+                        </form>
+                        <form th:if="${o.status.isCancellable()}" th:action="@{/admin/orders/{id}/status(id=${o.id})}" method="post" style="margin:0">
+                            <input type="hidden" name="status" value="CANCELLED">
+                            <button type="submit" class="btn btn-outline btn-sm">Скасувати</button>
+                        </form>
+                        <span th:if="${o.status.name() == 'COMPLETED' || o.status.name() == 'CANCELLED'}" class="form-hint">Фінальний стан</span>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

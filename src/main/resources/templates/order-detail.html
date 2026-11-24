@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Замовлення ' + ${order.orderNumber})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('orders')}"></header>
+
+<main id="main-content" class="container">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div class="section-bar" style="margin-bottom:1.25rem">
+        <div>
+            <h1 class="section-heading" style="margin:0">
+                <span class="section-heading-accent" th:text="${'Замовлення ' + order.orderNumber}">Замовлення</span>
+            </h1>
+            <div class="form-hint" th:text="${'Створено: ' + #temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}"></div>
+        </div>
+        <a th:href="@{/orders}" class="btn btn-secondary btn-sm">← До списку замовлень</a>
+    </div>
+
+    <div class="cart-layout">
+        <section class="panel-card">
+            <h2 style="margin-top:0;font-size:1.1rem">Зафіксовані позиції замовлення</h2>
+            <p class="form-hint" style="margin-top:0">
+                Ціни за одиницю зафіксовані на момент оформлення та не змінюються при подальшому редагуванні каталогу.
+            </p>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th scope="col">Товар</th>
+                        <th scope="col">Ціна за од.</th>
+                        <th scope="col">Кількість</th>
+                        <th scope="col">Сума</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="item : ${order.items}">
+                        <td>
+                            <a th:href="@{/products/{id}(id=${item.productId})}" style="font-weight:700" th:text="${item.productName}">Товар</a>
+                        </td>
+                        <td th:text="${#numbers.formatDecimal(item.unitPrice, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</td>
+                        <td th:text="${item.quantity + ' шт.'}">1 шт.</td>
+                        <td><strong th:text="${#numbers.formatDecimal(item.lineTotal, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</strong></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top:1.25rem">
+                <div class="summary-row">
+                    <span>Сума позицій</span>
+                    <strong th:text="${#numbers.formatDecimal(order.subtotalAmount, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</strong>
+                </div>
+                <div class="summary-row" th:if="${order.discountAmount.signum() > 0}">
+                    <span th:text="${'Знижка (промокод ' + order.promoCode + ')'}">Знижка</span>
+                    <strong style="color:var(--success-text)" th:text="${'−' + #numbers.formatDecimal(order.discountAmount, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</strong>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Підсумкова сума</span>
+                    <span th:text="${#numbers.formatDecimal(order.totalAmount, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</span>
+                </div>
+            </div>
+        </section>
+
+        <aside style="display:flex;flex-direction:column;gap:1rem">
+            <div class="panel-card">
+                <h2 style="margin-top:0;font-size:1.1rem">Статус та доставка</h2>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem">
+                    <span class="badge"
+                          th:classappend="${order.status.name() == 'COMPLETED' ? ' badge-ok' : (order.status.name() == 'CANCELLED' ? ' badge-danger' : ' badge-warn')}"
+                          th:text="${'Статус: ' + order.statusLabel}"></span>
+                    <span class="badge badge-neutral" th:text="${order.paymentStatusLabel}"></span>
+                </div>
+
+                <p style="margin:0.35rem 0;font-size:0.9rem"><strong>Отримувач:</strong> <span th:text="${order.customerName}"></span></p>
+                <p style="margin:0.35rem 0;font-size:0.9rem"><strong>Телефон:</strong> <span th:text="${order.customerPhone}"></span></p>
+                <p style="margin:0.35rem 0;font-size:0.9rem"><strong>Адреса:</strong> <span th:text="${order.shippingAddress}"></span></p>
+                <p style="margin:0.35rem 0;font-size:0.9rem" th:if="${order.comment != null && !order.comment.isBlank()}">
+                    <strong>Коментар:</strong> <span th:text="${order.comment}"></span>
+                </p>
+
+                <form th:if="${order.cancellable}"
+                      th:action="@{/orders/{id}/cancel(id=${order.id})}"
+                      method="post"
+                      style="margin-top:1.25rem"
+                      onsubmit="return confirm('Скасувати це замовлення? Залишки товарів будуть повернуті на склад.');">
+                    <button type="submit" class="btn btn-outline" style="width:100%">Скасувати замовлення</button>
+                </form>
+            </div>
+
+            <div class="panel-card" th:if="${order.canSimulatePayment}">
+                <h2 style="margin-top:0;font-size:1.05rem">Навчальний симулятор оплати</h2>
+                <p class="form-hint" style="margin-top:0">
+                    Тестова пісочниця: реальні грошові операції не виконуються, дані банківських карток не вводяться.
+                </p>
+                <form th:action="@{/orders/{id}/simulate-payment(id=${order.id})}" method="post">
+                    <button type="submit" class="btn btn-dark" style="width:100%">Змоделювати оплату (пісочниця)</button>
+                </form>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

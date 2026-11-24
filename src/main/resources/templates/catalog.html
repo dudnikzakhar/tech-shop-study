@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Каталог товарів')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('catalog')}"></header>
+
+<main id="main-content" class="container">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div class="section-bar" style="margin-bottom:1.25rem">
+        <h1 class="section-heading" style="margin:0">
+            <span class="section-heading-accent">Каталог комп'ютерної техніки</span>
+        </h1>
+        <span class="form-hint" th:text="${'Знайдено товарів: ' + productsPage.totalElements}">Знайдено: 0</span>
+    </div>
+
+    <div class="catalog-layout">
+        <aside class="panel-card" aria-label="Фільтри каталогу">
+            <form th:action="@{/catalog}" method="get" th:object="${filter}">
+                <div class="form-group">
+                    <label for="filter-q">Пошук</label>
+                    <input id="filter-q" type="search" th:field="*{q}" class="form-control" placeholder="Назва, модель або опис">
+                </div>
+
+                <div class="form-group">
+                    <label for="filter-category">Категорія</label>
+                    <select id="filter-category" th:field="*{category}" class="form-control">
+                        <option value="">Усі категорії</option>
+                        <option th:each="cat : ${categories}" th:value="${cat.slug}" th:text="${cat.name}"></option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="filter-manufacturer">Виробник</label>
+                    <select id="filter-manufacturer" th:field="*{manufacturerId}" class="form-control">
+                        <option value="">Усі виробники</option>
+                        <option th:each="m : ${manufacturers}" th:value="${m.id}" th:text="${m.name}"></option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Ціна, ₴</label>
+                    <div class="price-range-row">
+                        <input type="number" step="1" min="0" th:field="*{minPrice}" class="form-control" placeholder="Від" aria-label="Мінімальна ціна">
+                        <input type="number" step="1" min="0" th:field="*{maxPrice}" class="form-control" placeholder="До" aria-label="Максимальна ціна">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="filter-sort">Сортування</label>
+                    <select id="filter-sort" th:field="*{sort}" class="form-control">
+                        <option value="newest">За популярністю</option>
+                        <option value="price_asc">Спочатку дешевші</option>
+                        <option value="price_desc">Спочатку дорожчі</option>
+                        <option value="name_asc">За назвою (А–Я)</option>
+                        <option value="stock_desc">За залишком на складі</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-row">
+                        <input type="checkbox" th:field="*{inStockOnly}">
+                        <span>Лише в наявності</span>
+                    </label>
+                </div>
+
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+                    <button type="submit" class="btn btn-primary" style="flex:1">Застосувати</button>
+                    <a th:href="@{/catalog}" class="btn btn-secondary">Скинути</a>
+                </div>
+            </form>
+        </aside>
+
+        <section aria-label="Список товарів">
+            <div class="product-grid" th:if="${!productsPage.isEmpty()}">
+                <article class="product-card" th:each="product : ${productsPage.content}">
+                    <a th:href="@{/products/{id}(id=${product.id})}" class="product-thumb">
+                        <img th:src="${product.imageUrl}" th:alt="${product.name}">
+                    </a>
+                    <div class="product-body">
+                        <div class="product-meta">
+                            <span th:text="${product.categoryName}">Категорія</span>
+                            <span th:text="${product.manufacturerName}">Виробник</span>
+                        </div>
+                        <a th:href="@{/products/{id}(id=${product.id})}" class="product-title" th:text="${product.name}">Товар</a>
+                        <div class="form-hint" th:text="${'Модель: ' + product.model}">Модель</div>
+
+                        <div class="product-price-row">
+                            <span class="price-now" th:text="${#numbers.formatDecimal(product.price, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</span>
+                            <span class="price-old"
+                                  th:if="${product.hasDiscount()}"
+                                  th:text="${#numbers.formatDecimal(product.oldPrice, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}"></span>
+                        </div>
+
+                        <div class="product-card-footer">
+                            <span th:if="${product.stockQuantity > 1}" class="badge badge-ok" th:text="${'В наявності: ' + product.stockQuantity}">В наявності</span>
+                            <span th:if="${product.stockQuantity == 1}" class="badge badge-warn">Остання 1 шт.</span>
+                            <span th:if="${product.stockQuantity == 0}" class="badge badge-danger">Немає в наявності</span>
+
+                            <button type="button"
+                                    class="btn btn-outline btn-sm"
+                                    data-add-to-cart
+                                    th:attr="data-product-id=${product.id}"
+                                    th:disabled="${!product.inStock}">
+                                У кошик
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="empty-state" th:if="${productsPage.isEmpty()}">
+                <h2>За вашим запитом товарів не знайдено</h2>
+                <p class="form-hint">Спробуйте змінити фільтри або очистити пошуковий запит.</p>
+                <a th:href="@{/catalog}" class="btn btn-primary">Скинути фільтри</a>
+            </div>
+
+            <nav class="pagination" aria-label="Навігація по сторінках" th:if="${productsPage.totalPages > 1}">
+                <a th:if="${productsPage.hasPrevious()}"
+                   class="btn btn-secondary btn-sm"
+                   th:href="@{/catalog(q=${filter.q},category=${filter.category},manufacturerId=${filter.manufacturerId},minPrice=${filter.minPrice},maxPrice=${filter.maxPrice},inStockOnly=${filter.inStockOnly},sort=${filter.sort},page=${productsPage.number - 1})}">← Попередня</a>
+
+                <a th:each="pageIdx : ${#numbers.sequence(0, productsPage.totalPages - 1)}"
+                   class="btn btn-sm"
+                   th:classappend="${pageIdx == productsPage.number} ? ' btn-primary' : ' btn-secondary'"
+                   th:href="@{/catalog(q=${filter.q},category=${filter.category},manufacturerId=${filter.manufacturerId},minPrice=${filter.minPrice},maxPrice=${filter.maxPrice},inStockOnly=${filter.inStockOnly},sort=${filter.sort},page=${pageIdx})}"
+                   th:text="${pageIdx + 1}">1</a>
+
+                <a th:if="${productsPage.hasNext()}"
+                   class="btn btn-secondary btn-sm"
+                   th:href="@{/catalog(q=${filter.q},category=${filter.category},manufacturerId=${filter.manufacturerId},minPrice=${filter.minPrice},maxPrice=${filter.maxPrice},inStockOnly=${filter.inStockOnly},sort=${filter.sort},page=${productsPage.number + 1})}">Наступна →</a>
+            </nav>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

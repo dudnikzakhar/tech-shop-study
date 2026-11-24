@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Адмін — Товари')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('admin')}"></header>
+
+<main id="main-content" class="container">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div class="admin-tabs" role="navigation" aria-label="Розділи адміністрування">
+        <a th:href="@{/admin/products}" class="pill-btn active">Товари</a>
+        <a th:href="@{/admin/orders}" class="pill-btn">Замовлення</a>
+        <a th:href="@{/admin/promocodes}" class="pill-btn">Промокоди</a>
+    </div>
+
+    <div class="section-bar" style="margin-bottom:1rem">
+        <h1 class="section-heading" style="margin:0">
+            <span class="section-heading-accent">Керування товарами</span>
+        </h1>
+        <a th:href="@{/admin/products/new}" class="btn btn-primary">+ Додати товар</a>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Назва / Модель</th>
+                <th scope="col">Категорія</th>
+                <th scope="col">Ціна</th>
+                <th scope="col">Залишок</th>
+                <th scope="col">Стан</th>
+                <th scope="col">Дії</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${products}">
+                <td th:text="${p.id}">1</td>
+                <td>
+                    <strong th:text="${p.name}">Назва</strong>
+                    <div class="form-hint" th:text="${p.manufacturerName + ' • ' + p.model}"></div>
+                </td>
+                <td th:text="${p.categoryName}">Категорія</td>
+                <td><strong th:text="${#numbers.formatDecimal(p.price, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</strong></td>
+                <td>
+                    <span class="badge"
+                          th:classappend="${p.stockQuantity > 1 ? ' badge-ok' : (p.stockQuantity == 1 ? ' badge-warn' : ' badge-danger')}"
+                          th:text="${p.stockQuantity + ' шт.'}">0</span>
+                </td>
+                <td>
+                    <span th:if="${p.active}" class="badge badge-ok">Активний</span>
+                    <span th:if="${!p.active}" class="badge badge-neutral">В архіві</span>
+                </td>
+                <td>
+                    <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+                        <a th:href="@{/admin/products/{id}/edit(id=${p.id})}" class="btn btn-secondary btn-sm">Редагувати</a>
+                        <form th:action="@{/admin/products/{id}/toggle-active(id=${p.id})}" method="post" style="margin:0">
+                            <button type="submit"
+                                    class="btn btn-outline btn-sm"
+                                    th:text="${p.active ? 'В архів' : 'Відновити'}">В архів</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

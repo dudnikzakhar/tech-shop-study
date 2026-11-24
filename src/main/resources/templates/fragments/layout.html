@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="_csrf" th:if="${_csrf != null}" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:if="${_csrf != null}" th:content="${_csrf.headerName}">
+    <title th:text="${title} + ' — PCSTORE'">PCSTORE</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <script defer th:src="@{/js/cart.js}"></script>
+</head>
+
+<body>
+
+<header th:fragment="header(activeNav)" class="site-header">
+    <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
+    <div class="container header-inner">
+        <div class="header-left">
+            <button type="button"
+                    id="mobile-menu-toggle"
+                    class="burger-btn"
+                    aria-label="Відкрити меню навігації"
+                    aria-controls="mobile-nav"
+                    aria-expanded="false">☰</button>
+
+            <a th:href="@{/}" class="brand-pill">PCSTORE</a>
+
+            <nav class="main-nav" aria-label="Головна навігація">
+                <a th:href="@{/}" class="nav-link" th:classappend="${activeNav == 'home'} ? ' active'">Головна</a>
+                <a th:href="@{/catalog}" class="nav-link" th:classappend="${activeNav == 'catalog'} ? ' active'">Каталог</a>
+                <a sec:authorize="isAuthenticated()"
+                   th:href="@{/orders}"
+                   class="nav-link"
+                   th:classappend="${activeNav == 'orders'} ? ' active'">Мої замовлення</a>
+                <a sec:authorize="hasRole('ADMIN')"
+                   th:href="@{/admin/products}"
+                   class="nav-link"
+                   th:classappend="${activeNav == 'admin'} ? ' active'">Адмін-панель</a>
+            </nav>
+        </div>
+
+        <div class="header-actions">
+            <a th:href="@{/cart}" class="icon-btn" aria-label="Перейти до кошика">
+                <span aria-hidden="true">🛒</span>
+                <span>Кошик</span>
+                <span class="cart-badge" data-cart-badge th:text="${headerCartCount != null ? headerCartCount : 0}">0</span>
+            </a>
+
+            <a sec:authorize="isAnonymous()" th:href="@{/login}" class="icon-btn">
+                <span aria-hidden="true">👤</span>
+                <span>Увійти</span>
+            </a>
+
+            <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="icon-btn" th:title="${#authentication.name}">
+                    <span aria-hidden="true">🚪</span>
+                    <span>Вийти</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Мобільна навігація">
+        <a th:href="@{/}" class="nav-link">Головна</a>
+        <a th:href="@{/catalog}" class="nav-link">Каталог товарів</a>
+        <a th:href="@{/cart}" class="nav-link">Кошик</a>
+        <a sec:authorize="isAuthenticated()" th:href="@{/orders}" class="nav-link">Мої замовлення</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/products}" class="nav-link">Адмін-панель</a>
+        <a sec:authorize="isAnonymous()" th:href="@{/login}" class="nav-link">Увійти</a>
+        <a sec:authorize="isAnonymous()" th:href="@{/register}" class="nav-link">Реєстрація</a>
+    </nav>
+</header>
+
+<div th:fragment="alerts">
+    <div th:if="${successMessage}" class="alert alert-success" role="status" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" role="alert" th:text="${errorMessage}"></div>
+</div>
+
+<footer th:fragment="footer" class="site-footer">
+    <div class="container footer-inner">
+        <div>
+            &copy; 2026 PCSTORE — Навчальний інтернет-магазин комп'ютерної техніки (ціни та залишки є навчальними).
+        </div>
+        <div>
+            <strong>Виконав: Дуднік З. Р., студент групи АІ-245</strong>
+        </div>
+    </div>
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</footer>
+
+</body>
+</html>

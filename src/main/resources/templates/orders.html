@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Мої замовлення')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('orders')}"></header>
+
+<main id="main-content" class="container">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <h1 class="section-heading">
+        <span class="section-heading-accent">Історія моїх замовлень</span>
+    </h1>
+
+    <div class="empty-state" th:if="${ordersPage.isEmpty()}">
+        <h2>У вас ще немає замовлень</h2>
+        <p class="form-hint">Оберіть техніку в каталозі та оформіть перше замовлення.</p>
+        <a th:href="@{/catalog}" class="btn btn-primary">До каталогу</a>
+    </div>
+
+    <div class="table-wrap" th:if="${!ordersPage.isEmpty()}">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th scope="col">Номер</th>
+                <th scope="col">Дата</th>
+                <th scope="col">Статус</th>
+                <th scope="col">Оплата (пісочниця)</th>
+                <th scope="col">Позицій</th>
+                <th scope="col">Сума</th>
+                <th scope="col">Дії</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="o : ${ordersPage.content}">
+                <td><strong th:text="${o.orderNumber}">PC-0001</strong></td>
+                <td th:text="${#temporals.format(o.createdAt, 'dd.MM.yyyy HH:mm')}">01.01.2026</td>
+                <td>
+                    <span class="badge"
+                          th:classappend="${o.status.name() == 'COMPLETED' ? ' badge-ok' : (o.status.name() == 'CANCELLED' ? ' badge-danger' : ' badge-warn')}"
+                          th:text="${o.statusLabel}">Статус</span>
+                </td>
+                <td>
+                    <span class="badge badge-neutral" th:text="${o.paymentStatusLabel}">Не оплачено</span>
+                </td>
+                <td th:text="${o.itemsCount + ' шт.'}">1 шт.</td>
+                <td><strong th:text="${#numbers.formatDecimal(o.totalAmount, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</strong></td>
+                <td>
+                    <a th:href="@{/orders/{id}(id=${o.id})}" class="btn btn-outline btn-sm">Деталі</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <nav class="pagination" aria-label="Сторінки замовлень" th:if="${ordersPage.totalPages > 1}">
+        <a th:each="idx : ${#numbers.sequence(0, ordersPage.totalPages - 1)}"
+           class="btn btn-sm"
+           th:classappend="${idx == ordersPage.number} ? ' btn-primary' : ' btn-secondary'"
+           th:href="@{/orders(page=${idx})}"
+           th:text="${idx + 1}">1</a>
+    </nav>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${product.name})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('catalog')}"></header>
+
+<main id="main-content" class="container">
+    <nav aria-label="Хлібні крихти" style="margin-bottom:1rem;font-size:0.88rem;color:var(--text-muted)">
+        <a th:href="@{/}">Головна</a> /
+        <a th:href="@{/catalog}">Каталог</a> /
+        <a th:href="@{/catalog(category=${product.categorySlug})}" th:text="${product.categoryName}">Категорія</a> /
+        <span style="color:var(--text);font-weight:700" th:text="${product.name}">Товар</span>
+    </nav>
+
+    <div class="detail-grid">
+        <div class="detail-image-box">
+            <img th:src="${product.imageUrl}" th:alt="${product.name}" style="max-height:300px">
+        </div>
+
+        <div class="panel-card">
+            <div class="product-meta" style="margin-bottom:0.5rem">
+                <span th:text="${product.categoryName}">Категорія</span>
+                <span th:text="${'Виробник: ' + product.manufacturerName}">Виробник</span>
+            </div>
+
+            <h1 style="margin:0 0 0.4rem;font-size:1.65rem" th:text="${product.name}">Назва товару</h1>
+            <div class="form-hint" th:text="${'Модель / артикул: ' + product.model}">Модель</div>
+
+            <div class="product-price-row" style="margin:1.25rem 0">
+                <span class="price-now" style="font-size:1.75rem" th:text="${#numbers.formatDecimal(product.price, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</span>
+                <span class="price-old"
+                      th:if="${product.oldPrice != null && product.oldPrice.compareTo(product.price) > 0}"
+                      th:text="${#numbers.formatDecimal(product.oldPrice, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}"></span>
+            </div>
+
+            <div style="margin-bottom:1.25rem">
+                <span th:if="${product.stockQuantity > 1}" class="badge badge-ok" th:text="${'В наявності на складі: ' + product.stockQuantity + ' шт.'}">В наявності</span>
+                <span th:if="${product.stockQuantity == 1}" class="badge badge-warn">Увага: залишилась остання 1 одиниця!</span>
+                <span th:if="${product.stockQuantity == 0}" class="badge badge-danger">Тимчасово немає в наявності</span>
+            </div>
+
+            <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;margin-bottom:1.5rem">
+                <label for="detail-qty" style="font-weight:700;font-size:0.9rem">Кількість:</label>
+                <input id="detail-qty"
+                       type="number"
+                       min="1"
+                       th:max="${product.stockQuantity > 0 ? product.stockQuantity : 1}"
+                       value="1"
+                       class="form-control"
+                       style="width:90px"
+                       th:disabled="${!product.inStock}">
+                <button type="button"
+                        class="btn btn-primary"
+                        data-add-to-cart
+                        data-qty-input="detail-qty"
+                        th:attr="data-product-id=${product.id}"
+                        th:disabled="${!product.inStock}">
+                    Додати у кошик
+                </button>
+                <a th:href="@{/cart}" class="btn btn-secondary">Перейти до кошика</a>
+            </div>
+
+            <div th:if="${product.description != null && !product.description.isBlank()}" style="margin-bottom:1.5rem">
+                <h2 style="font-size:1.1rem;margin:0 0 0.5rem">Опис</h2>
+                <p style="margin:0;color:var(--text-muted)" th:text="${product.description}"></p>
+            </div>
+
+            <div th:if="${!product.specifications.isEmpty()}">
+                <h2 style="font-size:1.1rem;margin:0 0 0.5rem">Технічні характеристики</h2>
+                <table class="specs-table">
+                    <tbody>
+                    <tr th:each="spec : ${product.specifications}">
+                        <th scope="row" th:text="${spec.key}">Характеристика</th>
+                        <td th:text="${spec.value}">Значення</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

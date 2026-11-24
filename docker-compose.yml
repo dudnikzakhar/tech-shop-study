@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pcstore-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pcstore}
+      POSTGRES_USER: ${POSTGRES_USER:-pcstore}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pcstore_dev_change_me}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pcstore_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pcstore} -d ${POSTGRES_DB:-pcstore}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pcstore_pgdata:

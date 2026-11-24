@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${productForm.id != null ? 'Редагування товару' : 'Новий товар'})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('admin')}"></header>
+
+<main id="main-content" class="container">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div class="section-bar" style="margin-bottom:1rem">
+        <h1 class="section-heading" style="margin:0">
+            <span class="section-heading-accent" th:text="${productForm.id != null ? 'Редагування товару #' + productForm.id : 'Новий товар'}">Товар</span>
+        </h1>
+        <a th:href="@{/admin/products}" class="btn btn-secondary btn-sm">← Назад до списку</a>
+    </div>
+
+    <div class="panel-card" style="max-width:760px">
+        <form th:action="${productForm.id != null ? '/admin/products/' + productForm.id : '/admin/products'}"
+              method="post"
+              th:object="${productForm}"
+              novalidate>
+            <input type="hidden" th:field="*{version}">
+
+            <div class="form-group">
+                <label for="p-name">Назва товару *</label>
+                <input id="p-name" type="text" th:field="*{name}" class="form-control" required>
+                <span class="form-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="p-model">Модель / артикул *</label>
+                <input id="p-model" type="text" th:field="*{model}" class="form-control" required>
+                <span class="form-error" th:if="${#fields.hasErrors('model')}" th:errors="*{model}"></span>
+            </div>
+
+            <div class="price-range-row">
+                <div class="form-group">
+                    <label for="p-category">Категорія *</label>
+                    <select id="p-category" th:field="*{categoryId}" class="form-control" required>
+                        <option value="">Оберіть категорію</option>
+                        <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+                    </select>
+                    <span class="form-error" th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="p-manufacturer">Виробник *</label>
+                    <select id="p-manufacturer" th:field="*{manufacturerId}" class="form-control">
+                        <option value="">Оберіть виробника</option>
+                        <option th:each="m : ${manufacturers}" th:value="${m.id}" th:text="${m.name}"></option>
+                    </select>
+                    <span class="form-error" th:if="${#fields.hasErrors('manufacturerId')}" th:errors="*{manufacturerId}"></span>
+
+                    <label for="p-new-manufacturer" class="form-hint" style="margin-top:0.5rem">Або введіть нового виробника</label>
+                    <input id="p-new-manufacturer"
+                           type="text"
+                           th:field="*{newManufacturerName}"
+                           class="form-control"
+                           maxlength="100"
+                           placeholder="Напр. Corsair">
+                    <span class="form-error" th:if="${#fields.hasErrors('newManufacturerName')}" th:errors="*{newManufacturerName}"></span>
+                </div>
+            </div>
+
+            <div class="price-range-row">
+                <div class="form-group">
+                    <label for="p-price">Актуальна ціна, ₴ *</label>
+                    <input id="p-price" type="number" step="0.01" min="0.01" th:field="*{price}" class="form-control" required>
+                    <span class="form-error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="p-old-price">Стара ціна (для знижки), ₴</label>
+                    <input id="p-old-price" type="number" step="0.01" min="0.01" th:field="*{oldPrice}" class="form-control">
+                    <span class="form-error" th:if="${#fields.hasErrors('oldPrice')}" th:errors="*{oldPrice}"></span>
+                </div>
+            </div>
+
+            <div class="price-range-row">
+                <div class="form-group">
+                    <label for="p-stock">Залишок на складі *</label>
+                    <input id="p-stock" type="number" min="0" th:field="*{stockQuantity}" class="form-control" required>
+                    <span class="form-error" th:if="${#fields.hasErrors('stockQuantity')}" th:errors="*{stockQuantity}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="p-image">Ілюстрація категорії</label>
+                    <select id="p-image" th:field="*{imageUrl}" class="form-control">
+                        <option th:each="img : ${availableImages}" th:value="${img}" th:text="${img}"></option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="p-desc">Опис</label>
+                <textarea id="p-desc" th:field="*{description}" rows="3" class="form-control"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="p-specs">Характеристики (по одній на рядок у форматі <code>Назва: Значення</code>)</label>
+                <textarea id="p-specs" th:field="*{specificationsText}" rows="5" class="form-control"
+                          placeholder="Сокет: AM5&#10;Кількість ядер: 8"></textarea>
+            </div>
+
+            <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.25rem">
+                <label class="checkbox-row">
+                    <input type="checkbox" th:field="*{active}">
+                    <span>Активний (відображається в каталозі)</span>
+                </label>
+                <label class="checkbox-row">
+                    <input type="checkbox" th:field="*{featured}">
+                    <span>Гаряча пропозиція (на головній)</span>
+                </label>
+            </div>
+
+            <div style="display:flex;gap:0.75rem">
+                <button type="submit" class="btn btn-primary">Зберегти товар</button>
+                <a th:href="@{/admin/products}" class="btn btn-secondary">Скасувати</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

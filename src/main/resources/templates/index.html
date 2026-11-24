@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Головна')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('home')}"></header>
+
+<main id="main-content" class="container">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <section class="hero-grid" aria-label="Пошук та гарячі пропозиції">
+        <form th:action="@{/catalog}" method="get" class="search-bar hero-search" role="search">
+            <a th:href="@{/catalog}" class="search-catalog-chip" aria-label="Усі категорії">☰ Каталог</a>
+            <label for="home-search" class="skip-link">Пошук комп'ютерної техніки</label>
+            <input id="home-search" type="search" name="q" placeholder="Пошук за назвою або моделлю (напр. Ryzen, RTX, SSD)...">
+            <button type="submit" class="search-submit">Пошук</button>
+        </form>
+
+        <div class="hero-banner" th:if="${heroProduct != null}">
+            <img th:src="@{/images/hero-banner.jpg}" alt="Комп'ютерні комплектуючі PCSTORE" class="hero-banner-bg">
+
+            <div class="hero-top-badge">
+                Надійна комп'ютерна техніка для навчання, розробки та ігор
+            </div>
+
+            <div class="hero-bottom-row">
+                <a th:href="@{/products/{id}(id=${heroProduct.id})}" class="hero-product-mini">
+                    <img th:src="${heroProduct.imageUrl}" th:alt="${heroProduct.name}">
+                    <div>
+                        <div style="font-weight:800;font-size:0.9rem" th:text="${heroProduct.name}">Товар</div>
+                        <div class="form-hint" th:text="${heroProduct.manufacturerName + ' • ' + heroProduct.categoryName}">Категорія</div>
+                    </div>
+                </a>
+
+                <a th:href="@{/products/{id}(id=${heroProduct.id})}" class="hero-price-pill">
+                    <div>
+                        <div class="hero-price-current" th:text="${#numbers.formatDecimal(heroProduct.price, 1, 'WHITESPACE', 0, 'POINT') + ' ₴'}">16 499 ₴</div>
+                        <div class="hero-price-old"
+                             th:if="${heroProduct.oldPrice != null}"
+                             th:text="${#numbers.formatDecimal(heroProduct.oldPrice, 1, 'WHITESPACE', 0, 'POINT') + ' ₴'}">17 999 ₴</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <h1 class="section-heading hot-heading">
+            <span class="section-heading-accent">Гаряча пропозиція</span>
+        </h1>
+
+        <div class="hot-grid">
+            <a th:each="item : ${featuredProducts}"
+               th:href="@{/products/{id}(id=${item.id})}"
+               class="hot-card">
+                <img th:src="${item.imageUrl}" th:alt="${item.name}" class="hot-card-img">
+                <div class="hot-card-info">
+                    <div class="hot-card-title" th:text="${item.name}">Назва товару</div>
+                    <div class="hot-card-sub" th:text="${item.manufacturerName + ' • Залишок: ' + item.stockQuantity}">Виробник</div>
+                </div>
+                <div class="price-chip" th:text="${#numbers.formatDecimal(item.price, 1, 'WHITESPACE', 0, 'POINT') + ' ₴'}">0 ₴</div>
+            </a>
+        </div>
+    </section>
+
+    <section class="popular-section" aria-labelledby="popular-heading">
+        <div class="section-bar">
+            <h2 id="popular-heading" class="section-heading" style="margin:0">Популярні продукти</h2>
+            <div class="pill-list" role="navigation" aria-label="Швидкий фільтр за категоріями">
+                <a th:href="@{/}"
+                   class="pill-btn"
+                   th:classappend="${selectedCategory == null || selectedCategory.isBlank()} ? ' active'">Усі категорії</a>
+                <a th:each="cat : ${categories}"
+                   th:href="@{/(category=${cat.slug})}"
+                   class="pill-btn"
+                   th:classappend="${selectedCategory == cat.slug} ? ' active'"
+                   th:text="${cat.name}">Категорія</a>
+            </div>
+        </div>
+
+        <div class="product-grid" th:if="${!popularProducts.isEmpty()}">
+            <article class="product-card" th:each="product : ${popularProducts}">
+                <a th:href="@{/products/{id}(id=${product.id})}" class="product-thumb">
+                    <img th:src="${product.imageUrl}" th:alt="${product.name}">
+                </a>
+                <div class="product-body">
+                    <div class="product-meta">
+                        <span th:text="${product.categoryName}">Категорія</span>
+                        <span th:text="${product.manufacturerName}">Виробник</span>
+                    </div>
+                    <a th:href="@{/products/{id}(id=${product.id})}" class="product-title" th:text="${product.name}">Товар</a>
+                    <div class="form-hint" th:text="${'Модель: ' + product.model}">Модель</div>
+
+                    <div class="product-price-row">
+                        <span class="price-now" th:text="${#numbers.formatDecimal(product.price, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</span>
+                        <span class="price-old"
+                              th:if="${product.hasDiscount()}"
+                              th:text="${#numbers.formatDecimal(product.oldPrice, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}"></span>
+                    </div>
+
+                    <div class="product-card-footer">
+                        <span th:if="${product.stockQuantity > 1}" class="badge badge-ok" th:text="${'В наявності: ' + product.stockQuantity}">В наявності</span>
+                        <span th:if="${product.stockQuantity == 1}" class="badge badge-warn">Остання 1 шт.</span>
+                        <span th:if="${product.stockQuantity == 0}" class="badge badge-danger">Немає в наявності</span>
+
+                        <button type="button"
+                                class="btn btn-outline btn-sm"
+                                data-add-to-cart
+                                th:attr="data-product-id=${product.id}"
+                                th:disabled="${!product.inStock}">
+                            У кошик
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="empty-state" th:if="${popularProducts.isEmpty()}">
+            <p>У цій категорії наразі немає активних товарів.</p>
+            <a th:href="@{/catalog}" class="btn btn-primary">Перейти до повного каталогу</a>
+        </div>
+
+        <div class="catalog-cta-wrap">
+            <a th:href="@{/catalog}" class="btn btn-dark">Переглянути весь каталог із фільтрами →</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Реєстрація')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('register')}"></header>
+
+<main id="main-content" class="container">
+    <div class="panel-card auth-card">
+        <h1 class="section-heading">
+            <span class="section-heading-accent">Реєстрація покупця</span>
+        </h1>
+
+        <form th:action="@{/register}" method="post" th:object="${registerForm}" novalidate>
+            <div class="form-group">
+                <label for="reg-name">Ім'я та прізвище *</label>
+                <input id="reg-name" type="text" th:field="*{name}" class="form-control" autocomplete="name" required>
+                <span class="form-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="reg-email">Електронна пошта *</label>
+                <input id="reg-email" type="email" th:field="*{email}" class="form-control" autocomplete="email" required>
+                <span class="form-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="reg-password">Пароль *</label>
+                <input id="reg-password" type="password" th:field="*{password}" class="form-control" autocomplete="new-password" minlength="15" maxlength="128" required>
+                <span class="form-hint">від 15 до 128 символів</span>
+                <span class="form-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="reg-confirm">Підтвердження пароля *</label>
+                <input id="reg-confirm" type="password" th:field="*{confirmPassword}" class="form-control" autocomplete="new-password" required>
+                <span class="form-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%">Створити обліковий запис</button>
+        </form>
+
+        <p style="text-align:center;margin-top:1rem;font-size:0.9rem">
+            Вже зареєстровані? <a th:href="@{/login}" style="color:var(--accent-strong);font-weight:700">Увійти</a>
+        </p>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Оформлення замовлення')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('cart')}"></header>
+
+<main id="main-content" class="container">
+    <h1 class="section-heading">
+        <span class="section-heading-accent">Оформлення замовлення</span>
+    </h1>
+
+    <div th:if="${errorMessage}" class="alert alert-error" role="alert" th:text="${errorMessage}"></div>
+
+    <div th:if="${priceChanges != null && !priceChanges.isEmpty()}" class="alert alert-warning" role="alert">
+        <strong>Увага! Ціни наступних товарів змінилися в каталозі:</strong>
+        <ul style="margin:0.5rem 0 0 1.2rem">
+            <li th:each="ch : ${priceChanges}">
+                <strong th:text="${ch.productName}">Товар</strong>:
+                було <span th:text="${ch.oldPrice + ' ₴'}"></span> →
+                стало <strong th:text="${ch.newPrice + ' ₴'}"></strong>
+            </li>
+        </ul>
+        <p style="margin:0.5rem 0 0">Перевірте оновлену суму праворуч і натисніть кнопку підтвердження, щоб оформити замовлення за актуальними цінами.</p>
+    </div>
+
+    <div class="cart-layout">
+        <section class="panel-card">
+            <h2 style="margin-top:0;font-size:1.15rem">Дані для доставки</h2>
+
+            <div class="alert alert-warning" style="font-size:0.86rem">
+                <strong>Навчальний режим:</strong> реальні платежі не здійснюються, реквізити банківських карток не вводяться і не зберігаються.
+                Після створення замовлення ви зможете скористатися навчальним симулятором оплати.
+            </div>
+
+            <form id="checkout-form" th:action="@{/checkout}" method="post" th:object="${checkoutForm}" novalidate>
+                <input type="hidden" th:field="*{idempotencyKey}">
+                <input type="hidden" th:field="*{confirmPriceChange}">
+
+                <div class="form-group">
+                    <label for="shippingAddress">Адреса доставки *</label>
+                    <input id="shippingAddress"
+                           type="text"
+                           th:field="*{shippingAddress}"
+                           class="form-control"
+                           placeholder="м. Одеса, вул. Дерибасівська, 10, кв. 5"
+                           required>
+                    <span class="form-error" th:if="${#fields.hasErrors('shippingAddress')}" th:errors="*{shippingAddress}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Контактний телефон *</label>
+                    <input id="customerPhone"
+                           type="tel"
+                           th:field="*{customerPhone}"
+                           class="form-control"
+                           placeholder="+380671234567"
+                           required>
+                    <span class="form-error" th:if="${#fields.hasErrors('customerPhone')}" th:errors="*{customerPhone}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="comment">Коментар до замовлення</label>
+                    <textarea id="comment"
+                              th:field="*{comment}"
+                              rows="3"
+                              class="form-control"
+                              placeholder="Побажання щодо часу доставки або пакування"></textarea>
+                    <span class="form-error" th:if="${#fields.hasErrors('comment')}" th:errors="*{comment}"></span>
+                </div>
+
+                <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+                    <button type="submit" class="btn btn-primary"
+                            th:text="${checkoutForm.confirmPriceChange ? 'Підтвердити замовлення за новими цінами' : 'Підтвердити замовлення'}">
+                        Підтвердити замовлення
+                    </button>
+                    <a th:href="@{/cart}" class="btn btn-secondary">Повернутися до кошика</a>
+                </div>
+            </form>
+        </section>
+
+        <aside class="panel-card">
+            <h2 style="margin-top:0;font-size:1.15rem">Склад замовлення</h2>
+
+            <div th:each="item : ${cart.items}" style="padding:0.55rem 0;border-bottom:1px solid var(--border)">
+                <div style="display:flex;justify-content:space-between;gap:0.5rem">
+                    <strong th:text="${item.name}">Товар</strong>
+                    <span th:text="${#numbers.formatDecimal(item.lineTotal, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</span>
+                </div>
+                <div class="form-hint" th:text="${item.quantity + ' шт. × ' + #numbers.formatDecimal(item.currentPrice, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}"></div>
+            </div>
+
+            <div class="summary-row" style="margin-top:0.75rem">
+                <span>Сума товарів</span>
+                <strong th:text="${#numbers.formatDecimal(cart.subtotalAmount, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</strong>
+            </div>
+
+            <div class="summary-row" th:if="${cart.discountAmount.signum() > 0}">
+                <span th:text="${'Промокод ' + cart.promoCode}">Промокод</span>
+                <strong style="color:var(--success-text)" th:text="${'−' + #numbers.formatDecimal(cart.discountAmount, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</strong>
+            </div>
+
+            <div class="summary-row summary-total">
+                <span>Разом</span>
+                <span th:text="${#numbers.formatDecimal(cart.totalAmount, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</span>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

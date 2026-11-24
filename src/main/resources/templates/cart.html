@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Кошик')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('cart')}"></header>
+
+<main id="main-content" class="container">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <h1 class="section-heading">
+        <span class="section-heading-accent">Кошик покупок</span>
+    </h1>
+
+    <div id="cart-page-root">
+        <div id="cart-empty-state" class="empty-state" th:hidden="${!cart.items.isEmpty()}">
+            <h2>Ваш кошик порожній</h2>
+            <p class="form-hint">Додайте комп'ютерну техніку з каталогу — оновлення відбувається миттєво без перезавантаження сторінки.</p>
+            <a th:href="@{/catalog}" class="btn btn-primary">Перейти до каталогу</a>
+        </div>
+
+        <div id="cart-filled-layout" class="cart-layout" th:hidden="${cart.items.isEmpty()}">
+            <section class="panel-card" aria-label="Товари в кошику">
+                <div id="cart-items-list">
+                    <div class="cart-item-row" th:each="item : ${cart.items}" th:attr="data-product-id=${item.productId}">
+                        <img th:src="${item.imageUrl}" th:alt="${item.name}" style="width:72px;height:56px;object-fit:contain">
+                        <div>
+                            <a th:href="@{/products/{id}(id=${item.productId})}" class="product-title" th:text="${item.name}">Товар</a>
+                            <div class="form-hint" th:text="${'Модель: ' + item.model + ' • На складі: ' + item.availableStock + ' шт.'}"></div>
+                            <div class="form-hint" th:text="${'Ціна: ' + #numbers.formatDecimal(item.currentPrice, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}"></div>
+                            <div th:if="${item.priceChanged}" class="badge badge-warn" style="margin-top:0.35rem"
+                                 th:text="${'Ціна змінилася: було ' + #numbers.formatDecimal(item.addedPrice, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}"></div>
+                        </div>
+
+                        <div class="qty-control">
+                            <button type="button"
+                                    class="qty-btn"
+                                    th:aria-label="${'Зменшити кількість ' + item.name}"
+                                    th:attr="data-product-id=${item.productId},data-cart-qty-change=${item.quantity - 1}">−</button>
+                            <span class="qty-value" th:text="${item.quantity}">1</span>
+                            <button type="button"
+                                    class="qty-btn"
+                                    th:aria-label="${'Збільшити кількість ' + item.name}"
+                                    th:attr="data-product-id=${item.productId},data-cart-qty-change=${item.quantity + 1}">+</button>
+                        </div>
+
+                        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.4rem">
+                            <strong th:text="${#numbers.formatDecimal(item.lineTotal, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</strong>
+                            <button type="button"
+                                    class="btn btn-secondary btn-sm"
+                                    data-cart-remove="true"
+                                    th:attr="data-product-id=${item.productId}">Видалити</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="panel-card" aria-label="Підсумок кошика">
+                <h2 style="margin-top:0;font-size:1.15rem">Підсумок замовлення</h2>
+
+                <form id="promo-form" style="display:flex;gap:0.5rem;margin-bottom:0.75rem">
+                    <label for="promo-code-input" class="skip-link">Промокод</label>
+                    <input id="promo-code-input" type="text" class="form-control" placeholder="Промокод (напр. TECH10)">
+                    <button type="submit" class="btn btn-dark btn-sm">Застосувати</button>
+                </form>
+
+                <div id="promo-applied-box"
+                     class="alert alert-success"
+                     style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0.75rem"
+                     th:hidden="${cart.promoCode == null}">
+                    <span>Промокод: <strong id="promo-code-label" th:text="${cart.promoCode}"></strong></span>
+                    <button id="remove-promo-btn" type="button" class="btn btn-secondary btn-sm">Прибрати</button>
+                </div>
+
+                <div id="promo-warning" class="alert alert-warning" th:hidden="${cart.promoWarning == null}" th:text="${cart.promoWarning}"></div>
+
+                <div class="summary-row">
+                    <span>Сума товарів</span>
+                    <strong id="cart-subtotal" th:text="${#numbers.formatDecimal(cart.subtotalAmount, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</strong>
+                </div>
+
+                <div id="cart-discount-row" class="summary-row" th:hidden="${cart.discountAmount.signum() <= 0}">
+                    <span>Знижка за промокодом</span>
+                    <strong id="cart-discount" style="color:var(--success-text)" th:text="${'−' + #numbers.formatDecimal(cart.discountAmount, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</strong>
+                </div>
+
+                <div class="summary-row summary-total">
+                    <span>До сплати</span>
+                    <span id="cart-total" th:text="${#numbers.formatDecimal(cart.totalAmount, 1, 'WHITESPACE', 2, 'POINT') + ' ₴'}">0 ₴</span>
+                </div>
+
+                <p class="form-hint" style="margin:0.75rem 0 1rem">
+                    Під час оформлення сервер повторно перевірить актуальну ціну, залишок на складі та чинність промокоду.
+                </p>
+
+                <a th:href="@{/checkout}" class="btn btn-primary" style="width:100%">Перейти до оформлення</a>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Адмін — Промокоди')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('admin')}"></header>
+
+<main id="main-content" class="container">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div class="admin-tabs" role="navigation" aria-label="Розділи адміністрування">
+        <a th:href="@{/admin/products}" class="pill-btn">Товари</a>
+        <a th:href="@{/admin/orders}" class="pill-btn">Замовлення</a>
+        <a th:href="@{/admin/promocodes}" class="pill-btn active">Промокоди</a>
+    </div>
+
+    <h1 class="section-heading">
+        <span class="section-heading-accent">Керування промокодами</span>
+    </h1>
+
+    <div class="cart-layout">
+        <section class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th scope="col">Код</th>
+                    <th scope="col">Знижка</th>
+                    <th scope="col">Мін. сума</th>
+                    <th scope="col">Використань</th>
+                    <th scope="col">Діє до</th>
+                    <th scope="col">Стан</th>
+                    <th scope="col">Дія</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="pc : ${promoCodes}">
+                    <td><strong th:text="${pc.code}">TECH10</strong></td>
+                    <td th:text="${pc.discountType.name() == 'PERCENTAGE' ? pc.discountValue + '%' : pc.discountValue + ' ₴'}">10%</td>
+                    <td th:text="${pc.minOrderAmount + ' ₴'}">0 ₴</td>
+                    <td th:text="${pc.usedCount + ' / ' + pc.maxUses}">0 / 100</td>
+                    <td th:text="${pc.expiresAt != null ? #temporals.format(pc.expiresAt, 'dd.MM.yyyy HH:mm') : 'Безстроковий'}"></td>
+                    <td>
+                        <span th:if="${pc.active}" class="badge badge-ok">Активний</span>
+                        <span th:if="${!pc.active}" class="badge badge-neutral">Вимкнено</span>
+                    </td>
+                    <td>
+                        <form th:action="@{/admin/promocodes/{id}/toggle(id=${pc.id})}" method="post" style="margin:0">
+                            <button type="submit" class="btn btn-secondary btn-sm" th:text="${pc.active ? 'Вимкнути' : 'Увімкнути'}"></button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <aside class="panel-card">
+            <h2 style="margin-top:0;font-size:1.1rem">Новий промокод</h2>
+            <form th:action="@{/admin/promocodes}" method="post" th:object="${promoForm}" novalidate>
+                <div class="form-group">
+                    <label for="pc-code">Код *</label>
+                    <input id="pc-code" type="text" th:field="*{code}" class="form-control" placeholder="AUTUMN15" required>
+                    <span class="form-error" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="pc-type">Тип знижки *</label>
+                    <select id="pc-type" th:field="*{discountType}" class="form-control">
+                        <option value="PERCENTAGE">Відсоток (%)</option>
+                        <option value="FIXED">Фіксована сума (₴)</option>
+                    </select>
+                </div>
+
+                <div class="price-range-row">
+                    <div class="form-group">
+                        <label for="pc-val">Значення *</label>
+                        <input id="pc-val" type="number" step="0.01" min="0.01" th:field="*{discountValue}" class="form-control" required>
+                        <span class="form-error" th:if="${#fields.hasErrors('discountValue')}" th:errors="*{discountValue}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pc-min">Мін. сума, ₴ *</label>
+                        <input id="pc-min" type="number" step="0.01" min="0" th:field="*{minOrderAmount}" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="price-range-row">
+                    <div class="form-group">
+                        <label for="pc-max">Ліміт використань *</label>
+                        <input id="pc-max" type="number" min="1" th:field="*{maxUses}" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pc-exp">Діє до</label>
+                        <input id="pc-exp" type="datetime-local" th:field="*{expiresAt}" class="form-control">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%">Створити промокод</button>
+            </form>
+        </aside>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

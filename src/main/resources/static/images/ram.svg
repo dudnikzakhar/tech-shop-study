@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Оперативна пам'ять">
+  <rect width="400" height="300" fill="#f1f5f9"/>
+  <rect x="52" y="96" width="296" height="72" rx="10" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+  <rect x="64" y="90" width="272" height="10" rx="5" fill="#f87171"/>
+  <rect x="74" y="168" width="118" height="16" rx="2" fill="#eab308"/>
+  <rect x="208" y="168" width="118" height="16" rx="2" fill="#eab308"/>
+  <text x="200" y="140" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="20" font-weight="800">DDR5</text>
+  <text x="200" y="226" text-anchor="middle" fill="#334155" font-family="system-ui,sans-serif" font-size="14" font-weight="700">HIGH-SPEED MEMORY</text>
+</svg>

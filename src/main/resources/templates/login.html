@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Вхід')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('login')}"></header>
+
+<main id="main-content" class="container">
+    <div class="panel-card auth-card">
+        <h1 class="section-heading">
+            <span class="section-heading-accent">Вхід до облікового запису</span>
+        </h1>
+
+        <div th:if="${param.error}" class="alert alert-error" role="alert">
+            Невірний email або пароль. Перевірте введені дані.
+        </div>
+        <div th:if="${param.logout}" class="alert alert-success" role="status">
+            Ви успішно вийшли із системи.
+        </div>
+        <div th:if="${successMessage}" class="alert alert-success" role="status" th:text="${successMessage}"></div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label for="login-email">Електронна пошта</label>
+                <input id="login-email" type="email" name="email" class="form-control" autocomplete="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="login-password">Пароль</label>
+                <input id="login-password" type="password" name="password" class="form-control" autocomplete="current-password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%">Увійти</button>
+        </form>
+
+        <p style="text-align:center;margin-top:1rem;font-size:0.9rem">
+            Ще не маєте акаунта? <a th:href="@{/register}" style="color:var(--accent-strong);font-weight:700">Зареєструватися</a>
+        </p>
+
+        <div class="alert alert-warning" style="margin-top:1.25rem;margin-bottom:0;font-size:0.82rem">
+            <strong>Демонстраційні облікові записи (навчальні дані):</strong>
+            <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+                <li>Адміністратор: <code>admin@pcstore.local</code> / <code>AdminStore2026!</code></li>
+                <li>Покупець 1: <code>olena@pcstore.local</code> / <code>ClientOlena2026</code></li>
+                <li>Покупець 2: <code>andriy@pcstore.local</code> / <code>ClientAndriy26!</code></li>
+            </ul>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
