@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="520" viewBox="0 0 820 520">
+  <style>
+    text { font-family: Liberation Serif, Times New Roman, Georgia, serif; fill: #0f172a; }
+    .title { font-size: 15px; font-weight: 700; }
+    .sub { font-size: 12.5px; fill: #334155; }
+    .lbl { font-size: 13px; }
+    .lbl-b { font-size: 13px; font-weight: 700; }
+    .lbl-sm { font-size: 11.5px; fill: #334155; }
+    .mono { font-family: Consolas, Courier New, monospace; font-size: 11.5px; }
+    .stereo { font-size: 11.5px; font-style: italic; fill: #334155; }
+    .note { font-size: 11.5px; fill: #475569; }
+  </style>
+  
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+    <marker id="arrow-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="520" fill="#ffffff"/>
+  <rect x="25" y="20" width="235" height="155" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="25" y="20" width="235" height="26" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="142.5" y="38" text-anchor="middle" class="lbl-b">Product</text>
+  <line x1="25" y1="118" x2="260" y2="118" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="33" y="61" class="mono">id: Long, name: String</text>
+  <text x="33" y="76" class="mono">price: BigDecimal</text>
+  <text x="33" y="91" class="mono">stockQuantity: Integer</text>
+  <text x="33" y="106" class="mono">active: boolean, version: Long</text>
+  <text x="33" y="133" class="mono">hasEnoughStock(qty): boolean</text>
+  <text x="33" y="148" class="mono">decreaseStock(qty): void</text>
+  <text x="33" y="163" class="mono">restoreStock(qty): void</text>
+  <rect x="300" y="20" width="235" height="140" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="300" y="20" width="235" height="26" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="417.5" y="38" text-anchor="middle" class="lbl-b">Order</text>
+  <line x1="300" y1="133" x2="535" y2="133" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="308" y="61" class="mono">id: Long, orderNumber: String</text>
+  <text x="308" y="76" class="mono">idempotencyKey: String</text>
+  <text x="308" y="91" class="mono">status: OrderStatus</text>
+  <text x="308" y="106" class="mono">paymentStatus: PaymentStatus</text>
+  <text x="308" y="121" class="mono">totalAmount: BigDecimal</text>
+  <text x="308" y="148" class="mono">addItem(item: OrderItem): void</text>
+  <rect x="575" y="20" width="220" height="140" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="575" y="20" width="220" height="26" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="685.0" y="38" text-anchor="middle" class="lbl-b">User</text>
+  <line x1="575" y1="118" x2="795" y2="118" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="583" y="61" class="mono">id: Long, name: String</text>
+  <text x="583" y="76" class="mono">email: String</text>
+  <text x="583" y="91" class="mono">passwordHash: String</text>
+  <text x="583" y="106" class="mono">role: Role</text>
+  <text x="583" y="133" class="mono">(автентифікація через</text>
+  <text x="583" y="148" class="mono">CustomUserDetails)</text>
+  <rect x="25" y="240" width="235" height="140" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="25" y="240" width="235" height="26" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="142.5" y="258" text-anchor="middle" class="lbl-b">OrderItem</text>
+  <line x1="25" y1="353" x2="260" y2="353" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="33" y="281" class="mono">id: Long</text>
+  <text x="33" y="296" class="mono">productNameSnapshot: String</text>
+  <text x="33" y="311" class="mono">quantity: Integer</text>
+  <text x="33" y="326" class="mono">unitPrice: BigDecimal</text>
+  <text x="33" y="341" class="mono">lineTotal: BigDecimal</text>
+  <text x="33" y="368" class="mono">calculateLineTotal(): void</text>
+  <rect x="300" y="240" width="235" height="185" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="300" y="240" width="235" height="26" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="417.5" y="258" text-anchor="middle" class="lbl-b">PromoCode</text>
+  <line x1="300" y1="353" x2="535" y2="353" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="308" y="281" class="mono">id: Long, code: String</text>
+  <text x="308" y="296" class="mono">discountType: DiscountType</text>
+  <text x="308" y="311" class="mono">discountValue: BigDecimal</text>
+  <text x="308" y="326" class="mono">maxUses, usedCount: Integer</text>
+  <text x="308" y="341" class="mono">expiresAt: LocalDateTime</text>
+  <text x="308" y="368" class="mono">isExpired(now): boolean</text>
+  <text x="308" y="383" class="mono">isExhausted(): boolean</text>
+  <text x="308" y="398" class="mono">calculateDiscount(sub): BigDecimal</text>
+  <text x="308" y="413" class="mono">incrementUsage(): void</text>
+  <rect x="575" y="240" width="220" height="125" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="575" y="240" width="220" height="26" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="685.0" y="258" text-anchor="middle" class="lbl-b">«enum» OrderStatus</text>
+  <line x1="575" y1="323" x2="795" y2="323" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="583" y="281" class="mono">NEW, CONFIRMED,</text>
+  <text x="583" y="296" class="mono">SHIPPED, COMPLETED,</text>
+  <text x="583" y="311" class="mono">CANCELLED</text>
+  <text x="583" y="338" class="mono">canTransitionTo(t): boolean</text>
+  <text x="583" y="353" class="mono">isCancellable(): boolean</text>
+  <line x1="142" y1="175" x2="142" y2="240" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="150" y="192" class="lbl-sm">1</text><text x="150" y="232" class="lbl-sm">0..*</text>
+  <polyline points="300,155 280,155 280,295 260,295" fill="none" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="284" y="148" class="lbl-sm">1</text><text x="262" y="312" class="lbl-sm">1..*</text>
+  <line x1="535" y1="90" x2="575" y2="90" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="539" y="83" class="lbl-sm">0..*</text><text x="564" y="83" class="lbl-sm">1</text>
+  <polyline points="535,140 555,140 555,295 575,295" fill="none" stroke="#1e293b" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <rect x="25" y="428" width="770" height="56" rx="0" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="410.0" y="452.0" text-anchor="middle" class="lbl-sm">Переліки предметної області: Role = CLIENT | ADMIN;  DiscountType = PERCENTAGE | FIXED;</text>
+  <text x="410.0" y="469.0" text-anchor="middle" class="lbl-sm">PaymentStatus = UNPAID | SIMULATED_PAID | REFUNDED_SIMULATED (навчальний симулятор оплати без карткових реквізитів).</text>
+  <text x="410" y="506" text-anchor="middle" class="note">Усі класи розташовано в пакеті ua.op.pcstore.domain; сутності не повертаються напряму клієнту (використовуються DTO).</text>
+</svg>

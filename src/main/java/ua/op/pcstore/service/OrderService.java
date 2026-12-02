@@ -187,7 +187,7 @@ public class OrderService {
 
     @Transactional
     public OrderDetailDto cancelOrder(Long orderId, Long actorUserId, boolean isAdmin) {
-        Order order = orderRepository.findWithDetailsById(orderId)
+        Order order = orderRepository.findByIdForUpdate(orderId)
                 .orElseThrow(() -> new ResourceNotFoundException("Замовлення #" + orderId + " не знайдено"));
 
         if (!isAdmin && !order.getUser().getId().equals(actorUserId)) {
@@ -205,14 +205,14 @@ public class OrderService {
             order.setPaymentStatus(PaymentStatus.REFUNDED_SIMULATED);
         }
 
-        Order saved = orderRepository.save(order);
+        Order saved = orderRepository.saveAndFlush(order);
         log.info("Order {} cancelled by user {} (admin={}); stock restored", saved.getOrderNumber(), actorUserId, isAdmin);
         return toDetailDto(saved);
     }
 
     @Transactional
     public OrderDetailDto simulatePayment(Long orderId, Long actorUserId) {
-        Order order = orderRepository.findWithDetailsById(orderId)
+        Order order = orderRepository.findByIdForUpdate(orderId)
                 .orElseThrow(() -> new ResourceNotFoundException("Замовлення #" + orderId + " не знайдено"));
 
         if (!order.getUser().getId().equals(actorUserId)) {
@@ -226,12 +226,12 @@ public class OrderService {
         }
 
         order.setPaymentStatus(PaymentStatus.SIMULATED_PAID);
-        return toDetailDto(orderRepository.save(order));
+        return toDetailDto(orderRepository.saveAndFlush(order));
     }
 
     @Transactional
     public OrderDetailDto updateStatusByAdmin(Long orderId, OrderStatus targetStatus) {
-        Order order = orderRepository.findWithDetailsById(orderId)
+        Order order = orderRepository.findByIdForUpdate(orderId)
                 .orElseThrow(() -> new ResourceNotFoundException("Замовлення #" + orderId + " не знайдено"));
 
         if (!order.getStatus().canTransitionTo(targetStatus)) {
@@ -249,7 +249,7 @@ public class OrderService {
         }
 
         order.setStatus(targetStatus);
-        Order saved = orderRepository.save(order);
+        Order saved = orderRepository.saveAndFlush(order);
         log.info("Admin updated order {} status to {}", saved.getOrderNumber(), targetStatus);
         return toDetailDto(saved);
     }

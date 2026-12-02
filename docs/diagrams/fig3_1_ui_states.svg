@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620">
+  <style>
+    text { font-family: Liberation Serif, Times New Roman, Georgia, serif; fill: #0f172a; }
+    .title { font-size: 15px; font-weight: 700; }
+    .sub { font-size: 12.5px; fill: #334155; }
+    .lbl { font-size: 13px; }
+    .lbl-b { font-size: 13px; font-weight: 700; }
+    .lbl-sm { font-size: 11.5px; fill: #334155; }
+    .mono { font-family: Consolas, Courier New, monospace; font-size: 11.5px; }
+    .stereo { font-size: 11.5px; font-style: italic; fill: #334155; }
+    .note { font-size: 11.5px; fill: #475569; }
+  </style>
+  
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+    <marker id="arrow-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="620" fill="#ffffff"/>
+  <rect x="70" y="20" width="260" height="50" rx="0" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="200.0" y="41.0" text-anchor="middle" class="lbl-b">Головна / Каталог (/catalog)</text>
+  <text x="200.0" y="58.0" text-anchor="middle" class="lbl-b">пошук, фільтри, пагінація</text>
+  <line x1="200" y1="70" x2="200" y2="108" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="212" y="94" class="lbl-sm">вибрати товар</text>
+  <rect x="70" y="108" width="260" height="52" rx="0" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="200.0" y="130.0" text-anchor="middle" class="lbl">Картка товару (/products/{id})</text>
+  <text x="200.0" y="147.0" text-anchor="middle" class="lbl">характеристики та залишок</text>
+  <line x1="200" y1="160" x2="200" y2="198" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="212" y="184" class="lbl-sm">додати (POST /api/cart/items)</text>
+  <rect x="70" y="198" width="260" height="56" rx="0" fill="#eff6ff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="200.0" y="222.0" text-anchor="middle" class="lbl">Кошик (/cart)</text>
+  <text x="200.0" y="239.0" text-anchor="middle" class="lbl">кількість, промокод без перезавантаження</text>
+  <line x1="330" y1="226" x2="470" y2="226" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="400" y="218" text-anchor="middle" class="lbl-sm">гість (потрібен вхід)</text>
+  <rect x="470" y="198" width="240" height="56" rx="0" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="590.0" y="222.0" text-anchor="middle" class="lbl">Вхід / Реєстрація</text>
+  <text x="590.0" y="239.0" text-anchor="middle" class="lbl">(/login, /register)</text>
+  <polyline points="590,254 590,276 260,276 260,302" fill="none" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arrow)"/>
+  <text x="445" y="270" text-anchor="middle" class="lbl-sm">повернення зі збереженим кошиком</text>
+  <line x1="200" y1="254" x2="200" y2="302" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="122" y="284" class="lbl-sm">сесію перевірено</text>
+  <rect x="70" y="302" width="260" height="56" rx="0" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="200.0" y="326.0" text-anchor="middle" class="lbl">Оформлення (/checkout)</text>
+  <text x="200.0" y="343.0" text-anchor="middle" class="lbl">адреса, телефон, idempotencyKey</text>
+  <line x1="200" y1="358" x2="200" y2="398" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="212" y="383" class="lbl-sm">підтвердити (POST /checkout)</text>
+  <rect x="70" y="398" width="260" height="54" rx="0" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="200.0" y="421.0" text-anchor="middle" class="lbl">Серверна перевірка запиту</text>
+  <text x="200.0" y="438.0" text-anchor="middle" class="lbl">ціна, залишок, промокод, дублікат</text>
+  <line x1="330" y1="425" x2="470" y2="425" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="400" y="417" text-anchor="middle" class="lbl-sm">відмова / 409</text>
+  <rect x="470" y="395" width="240" height="62" rx="0" fill="#fef2f2" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="590.0" y="422.0" text-anchor="middle" class="lbl">Помилка / Зміна ціни</text>
+  <text x="590.0" y="439.0" text-anchor="middle" class="lbl">збереження полів, вибір підтвердження</text>
+  <polyline points="590,395 590,330 330,330" fill="none" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arrow)"/>
+  <text x="462" y="322" text-anchor="middle" class="lbl-sm">виправити / підтвердити ціну</text>
+  <line x1="200" y1="452" x2="200" y2="496" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="212" y="479" class="lbl-sm">створено (302 /orders/{id})</text>
+  <rect x="70" y="496" width="260" height="62" rx="0" fill="#f0fdf4" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="200.0" y="523.0" text-anchor="middle" class="lbl-b">Деталі замовлення (/orders/{id})</text>
+  <text x="200.0" y="540.0" text-anchor="middle" class="lbl-b">статус, фіксована ціна, оплата / скасування</text>
+  <line x1="330" y1="527" x2="470" y2="527" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arrow)"/>
+  <text x="400" y="519" text-anchor="middle" class="lbl-sm">історія</text>
+  <rect x="470" y="498" width="240" height="58" rx="0" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="590.0" y="523.0" text-anchor="middle" class="lbl">Мої замовлення (/orders)</text>
+  <text x="590.0" y="540.0" text-anchor="middle" class="lbl">список із пагінацією</text>
+  <text x="380" y="596" text-anchor="middle" class="note">При відмові валідації чи зміні ціни введені дані форми не втрачаються; повторне надсилання ідемпотентне.</text>
+</svg>

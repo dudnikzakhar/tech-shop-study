@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="410" viewBox="0 0 800 410">
+  <style>
+    text { font-family: Liberation Serif, Times New Roman, Georgia, serif; fill: #0f172a; }
+    .title { font-size: 15px; font-weight: 700; }
+    .sub { font-size: 12.5px; fill: #334155; }
+    .lbl { font-size: 13px; }
+    .lbl-b { font-size: 13px; font-weight: 700; }
+    .lbl-sm { font-size: 11.5px; fill: #334155; }
+    .mono { font-family: Consolas, Courier New, monospace; font-size: 11.5px; }
+    .stereo { font-size: 11.5px; font-style: italic; fill: #334155; }
+    .note { font-size: 11.5px; fill: #475569; }
+  </style>
+  
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+    <marker id="arrow-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="410" fill="#ffffff"/>
+  <rect x="25" y="22" width="355" height="124" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="25" y="22" width="355" height="30" fill="#eff6ff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="202.5" y="42" text-anchor="middle" class="lbl-b">«DTO» CheckoutRequestDto</text>
+  <text x="35" y="68" class="mono">idempotencyKey: String (@NotBlank)</text>
+  <text x="35" y="84" class="mono">shippingAddress: String (@Size 5..300)</text>
+  <text x="35" y="100" class="mono">customerPhone: String (@Pattern)</text>
+  <text x="35" y="116" class="mono">comment: String (опційно, ≤ 500)</text>
+  <text x="35" y="132" class="mono">confirmPriceChange: boolean</text>
+  <rect x="415" y="22" width="360" height="124" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="415" y="22" width="360" height="30" fill="#eff6ff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="595.0" y="42" text-anchor="middle" class="lbl-b">«DTO» OrderDetailDto (record)</text>
+  <text x="425" y="68" class="mono">id: Long, orderNumber: String</text>
+  <text x="425" y="84" class="mono">status, statusLabel, paymentStatus</text>
+  <text x="425" y="100" class="mono">subtotalAmount, discountAmount, totalAmount</text>
+  <text x="425" y="116" class="mono">promoCode, shippingAddress, customerPhone</text>
+  <text x="425" y="132" class="mono">cancellable, canSimulatePayment, items[]</text>
+  <rect x="25" y="215" width="355" height="124" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="25" y="215" width="355" height="30" fill="#eff6ff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="202.5" y="235" text-anchor="middle" class="lbl-b">«DTO» CartViewDto (record)</text>
+  <text x="35" y="261" class="mono">items: List&lt;CartItemViewDto&gt;</text>
+  <text x="35" y="277" class="mono">totalItemsCount: int</text>
+  <text x="35" y="293" class="mono">subtotalAmount, discountAmount, totalAmount</text>
+  <text x="35" y="309" class="mono">appliedPromoCode, promoWarning</text>
+  <text x="35" y="325" class="mono">hasPriceChanges: boolean</text>
+  <rect x="415" y="215" width="360" height="124" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="415" y="215" width="360" height="30" fill="#eff6ff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="595.0" y="235" text-anchor="middle" class="lbl-b">«DTO» ApiErrorDto (record)</text>
+  <text x="425" y="261" class="mono">code: String (напр. PRICE_CHANGED)</text>
+  <text x="425" y="277" class="mono">message: String (українською)</text>
+  <text x="425" y="293" class="mono">status: int (400 / 401 / 403 / 409)</text>
+  <text x="425" y="309" class="mono">fieldErrors: List&lt;FieldErrorItem&gt;</text>
+  <text x="425" y="325" class="mono">details: Map&lt;String, Object&gt;</text>
+  <text x="400" y="380" text-anchor="middle" class="note">Запит не містить userId, ціни товару чи суми замовлення — ці значення обчислюються сервером.</text>
+  <text x="400" y="398" text-anchor="middle" class="note">Внутрішні поля безпеки (passwordHash, версії блокування) не включаються до публічних DTO.</text>
+</svg>

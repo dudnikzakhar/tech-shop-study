@@ -14,6 +14,7 @@ import ua.op.pcstore.domain.Product;
 import ua.op.pcstore.domain.User;
 import ua.op.pcstore.dto.CheckoutRequestDto;
 import ua.op.pcstore.dto.OrderDetailDto;
+import ua.op.pcstore.exception.InvalidOrderStatusException;
 import ua.op.pcstore.exception.OutOfStockException;
 import ua.op.pcstore.repository.OrderRepository;
 import ua.op.pcstore.repository.ProductRepository;
@@ -270,6 +271,101 @@ class OrderFlowAndSecurityIntegrationTest {
             successes.incrementAndGet();
         } catch (OutOfStockException ex) {
             outOfStockFailures.incrementAndGet();
+        }
+        return null;
+    }
+
+    @Test
+    void concurrentCancelRestoresStockOnlyOnce() throws Exception {
+        User olena = userRepository.findByEmailIgnoreCase("olena@pcstore.local").orElseThrow();
+        Product product = productRepository.findAll().stream()
+                .filter(p -> p.isActive() && p.getStockQuantity() >= 3)
+                .findFirst()
+                .orElseThrow();
+
+        int initialStock = product.getStockQuantity();
+        int orderQty = 2;
+
+        CheckoutRequestDto req = new CheckoutRequestDto();
+        req.setIdempotencyKey("cancel-race-" + UUID.randomUUID());
+        req.setShippingAddress("м. Одеса, вул. Тестова, 10");
+        req.setCustomerPhone("+380671234567");
+
+        OrderDetailDto created = orderService.placeOrder(
+                olena.getId(),
+                req,
+                Map.of(product.getId(), new CartService.SessionCartEntry(product.getId(), orderQty, product.getPrice())),
+                null
+        );
+        assertThat(productRepository.findById(product.getId()).orElseThrow().getStockQuantity())
+                .isEqualTo(initialStock - orderQty);
+
+        int threadCount = 3;
+        ExecutorService pool = Executors.newFixedThreadPool(threadCount);
+        CountDownLatch ready = new CountDownLatch(threadCount);
+        CountDownLatch start = new CountDownLatch(1);
+        AtomicInteger successes = new AtomicInteger(0);
+        AtomicInteger invalidStatusFailures = new AtomicInteger(0);
+        List<Throwable> unexpectedErrors = new CopyOnWriteArrayList<>();
+
+        Callable<Void> clientCancel1 = () -> runConcurrentCancel(
+                () -> orderService.cancelOrder(created.id(), olena.getId(), false),
+                ready, start, successes, invalidStatusFailures, unexpectedErrors
+        );
+        Callable<Void> clientCancel2 = () -> runConcurrentCancel(
+                () -> orderService.cancelOrder(created.id(), olena.getId(), false),
+                ready, start, successes, invalidStatusFailures, unexpectedErrors
+        );
+        Callable<Void> adminCancel = () -> runConcurrentCancel(
+                () -> orderService.updateStatusByAdmin(created.id(), OrderStatus.CANCELLED),
+                ready, start, successes, invalidStatusFailures, unexpectedErrors
+        );
+
+        try {
+            List<Future<Void>> futures = List.of(
+                    pool.submit(clientCancel1),
+                    pool.submit(clientCancel2),
+                    pool.submit(adminCancel)
+            );
+            assertThat(ready.await(5, TimeUnit.SECONDS)).isTrue();
+            start.countDown();
+
+            for (Future<Void> f : futures) {
+                f.get(10, TimeUnit.SECONDS);
+            }
+
+            assertThat(unexpectedErrors).isEmpty();
+            assertThat(successes.get()).isEqualTo(1);
+            assertThat(invalidStatusFailures.get()).isEqualTo(threadCount - 1);
+            assertThat(orderRepository.findById(created.id()).orElseThrow().getStatus())
+                    .isEqualTo(OrderStatus.CANCELLED);
+            assertThat(productRepository.findById(product.getId()).orElseThrow().getStockQuantity())
+                    .isEqualTo(initialStock);
+        } finally {
+            pool.shutdownNow();
+            Product restore = productRepository.findById(product.getId()).orElseThrow();
+            restore.setStockQuantity(initialStock);
+            productRepository.saveAndFlush(restore);
+        }
+    }
+
+    private Void runConcurrentCancel(
+            Runnable cancelAction,
+            CountDownLatch ready,
+            CountDownLatch start,
+            AtomicInteger successes,
+            AtomicInteger invalidStatusFailures,
+            List<Throwable> unexpectedErrors
+    ) throws InterruptedException {
+        ready.countDown();
+        start.await(5, TimeUnit.SECONDS);
+        try {
+            cancelAction.run();
+            successes.incrementAndGet();
+        } catch (InvalidOrderStatusException ex) {
+            invalidStatusFailures.incrementAndGet();
+        } catch (Throwable ex) {
+            unexpectedErrors.add(ex);
         }
         return null;
     }

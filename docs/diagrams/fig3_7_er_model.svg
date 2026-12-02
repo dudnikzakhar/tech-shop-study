@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="620" viewBox="0 0 840 620">
+  <style>
+    text { font-family: Liberation Serif, Times New Roman, Georgia, serif; fill: #0f172a; }
+    .title { font-size: 15px; font-weight: 700; }
+    .sub { font-size: 12.5px; fill: #334155; }
+    .lbl { font-size: 13px; }
+    .lbl-b { font-size: 13px; font-weight: 700; }
+    .lbl-sm { font-size: 11.5px; fill: #334155; }
+    .mono { font-family: Consolas, Courier New, monospace; font-size: 11.5px; }
+    .stereo { font-size: 11.5px; font-style: italic; fill: #334155; }
+    .note { font-size: 11.5px; fill: #475569; }
+  </style>
+  
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+    <marker id="arrow-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="840" height="620" fill="#ffffff"/>
+  <rect x="25" y="22" width="220" height="106" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="25" y="22" width="220" height="28" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="135.0" y="41" text-anchor="middle" class="lbl-b">categories — категорії</text>
+  <text x="35" y="66" class="mono">PK id</text>
+  <text x="35" y="82" class="mono">UK name</text>
+  <text x="35" y="98" class="mono">UK slug</text>
+  <text x="35" y="114" class="mono">description</text>
+  <rect x="25" y="165" width="220" height="74" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="25" y="165" width="220" height="28" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="135.0" y="184" text-anchor="middle" class="lbl-b">manufacturers — виробники</text>
+  <text x="35" y="209" class="mono">PK id</text>
+  <text x="35" y="225" class="mono">UK name</text>
+  <rect x="300" y="22" width="245" height="122" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="300" y="22" width="245" height="28" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="422.5" y="41" text-anchor="middle" class="lbl-b">products — товари</text>
+  <text x="310" y="66" class="mono">PK id</text>
+  <text x="310" y="82" class="mono">FK category_id, manufacturer_id</text>
+  <text x="310" y="98" class="mono">name, model, image_url</text>
+  <text x="310" y="114" class="mono">price, old_price, stock_quantity</text>
+  <text x="310" y="130" class="mono">active, featured, version</text>
+  <rect x="25" y="290" width="220" height="90" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="25" y="290" width="220" height="28" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="135.0" y="309" text-anchor="middle" class="lbl-b">product_specifications</text>
+  <text x="35" y="334" class="mono">PK,FK product_id</text>
+  <text x="35" y="350" class="mono">PK spec_name</text>
+  <text x="35" y="366" class="mono">spec_value</text>
+  <rect x="595" y="22" width="220" height="122" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="595" y="22" width="220" height="28" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="705.0" y="41" text-anchor="middle" class="lbl-b">users — користувачі</text>
+  <text x="605" y="66" class="mono">PK id</text>
+  <text x="605" y="82" class="mono">name, UK email</text>
+  <text x="605" y="98" class="mono">password_hash (Argon2id)</text>
+  <text x="605" y="114" class="mono">role (CLIENT|ADMIN)</text>
+  <text x="605" y="130" class="mono">created_at</text>
+  <rect x="575" y="210" width="240" height="154" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="575" y="210" width="240" height="28" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="695.0" y="229" text-anchor="middle" class="lbl-b">orders — замовлення</text>
+  <text x="585" y="254" class="mono">PK id, FK user_id</text>
+  <text x="585" y="270" class="mono">UK order_number</text>
+  <text x="585" y="286" class="mono">UK idempotency_key</text>
+  <text x="585" y="302" class="mono">status, payment_status</text>
+  <text x="585" y="318" class="mono">subtotal, discount, total</text>
+  <text x="585" y="334" class="mono">promo_code, shipping_address</text>
+  <text x="585" y="350" class="mono">customer_phone, created_at</text>
+  <rect x="300" y="290" width="245" height="138" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="300" y="290" width="245" height="28" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="422.5" y="309" text-anchor="middle" class="lbl-b">order_items — позиції</text>
+  <text x="310" y="334" class="mono">PK id</text>
+  <text x="310" y="350" class="mono">FK order_id, FK product_id</text>
+  <text x="310" y="366" class="mono">product_name_snapshot</text>
+  <text x="310" y="382" class="mono">quantity (&gt; 0)</text>
+  <text x="310" y="398" class="mono">unit_price (фіксація)</text>
+  <text x="310" y="414" class="mono">line_total</text>
+  <rect x="300" y="468" width="260" height="122" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="300" y="468" width="260" height="28" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="430.0" y="487" text-anchor="middle" class="lbl-b">promo_codes — промокоди</text>
+  <text x="310" y="512" class="mono">PK id, UK code</text>
+  <text x="310" y="528" class="mono">discount_type, discount_value</text>
+  <text x="310" y="544" class="mono">min_order_amount</text>
+  <text x="310" y="560" class="mono">max_uses, used_count</text>
+  <text x="310" y="576" class="mono">expires_at, active, version</text>
+  <line x1="245" y1="68" x2="300" y2="68" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="252" y="61" class="lbl-sm">1</text><text x="275" y="61" class="lbl-sm">0..*</text>
+  <polyline points="245,195 275,195 275,120 300,120" fill="none" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="252" y="188" class="lbl-sm">1</text><text x="277" y="114" class="lbl-sm">0..*</text>
+  <polyline points="340,144 340,255 135,255 135,290" fill="none" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="348" y="160" class="lbl-sm">1</text><text x="142" y="284" class="lbl-sm">0..*</text>
+  <line x1="422" y1="144" x2="422" y2="290" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="430" y="160" class="lbl-sm">1</text><text x="430" y="282" class="lbl-sm">0..*</text>
+  <line x1="705" y1="144" x2="705" y2="210" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="713" y="160" class="lbl-sm">1</text><text x="713" y="202" class="lbl-sm">0..*</text>
+  <line x1="575" y1="340" x2="545" y2="340" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="564" y="332" class="lbl-sm">1</text><text x="546" y="356" class="lbl-sm">1..*</text>
+  <polyline points="695,364 695,515 560,515" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="630" y="508" text-anchor="middle" class="lbl-sm">код знімку (опційно)</text>
+  <rect x="25" y="448" width="240" height="120" rx="0" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="145.0" y="478.5" text-anchor="middle" class="lbl-sm">Позначення та інваріанти БД:</text>
+  <text x="145.0" y="495.5" text-anchor="middle" class="lbl-sm">PK — первинний ключ; FK — зовнішній;</text>
+  <text x="145.0" y="512.5" text-anchor="middle" class="lbl-sm">UK — унікальне обмеження.</text>
+  <text x="145.0" y="529.5" text-anchor="middle" class="lbl-sm">CHECK (stock_quantity &gt;= 0)</text>
+  <text x="145.0" y="546.5" text-anchor="middle" class="lbl-sm">CHECK (used_count &lt;= max_uses)</text>
+  <text x="420" y="606" text-anchor="middle" class="note">Схема відповідає міграції Flyway V1__init_schema.sql; видалення товарів замінено м’яким архівуванням (active = false).</text>
+</svg>

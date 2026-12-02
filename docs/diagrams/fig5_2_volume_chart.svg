@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="370" viewBox="0 0 800 370">
+  <style>
+    text { font-family: Liberation Serif, Times New Roman, Georgia, serif; fill: #0f172a; }
+    .title { font-size: 15px; font-weight: 700; }
+    .sub { font-size: 12.5px; fill: #334155; }
+    .lbl { font-size: 13px; }
+    .lbl-b { font-size: 13px; font-weight: 700; }
+    .lbl-sm { font-size: 11.5px; fill: #334155; }
+    .mono { font-family: Consolas, Courier New, monospace; font-size: 11.5px; }
+    .stereo { font-size: 11.5px; font-style: italic; fill: #334155; }
+    .note { font-size: 11.5px; fill: #475569; }
+  </style>
+  
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+    <marker id="arrow-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="370" fill="#ffffff"/>
+  <text x="205" y="26" text-anchor="middle" class="title">Медіанний час (p50, мс) за зростання обсягу БД</text>
+  <line x1="60" y1="275.0" x2="375" y2="275.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="279.0" text-anchor="end" class="lbl-sm">0</text>
+  <line x1="60" y1="218.8" x2="375" y2="218.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="222.8" text-anchor="end" class="lbl-sm">4</text>
+  <line x1="60" y1="162.5" x2="375" y2="162.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="166.5" text-anchor="end" class="lbl-sm">8</text>
+  <line x1="60" y1="106.2" x2="375" y2="106.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="110.2" text-anchor="end" class="lbl-sm">12</text>
+  <line x1="60" y1="50.0" x2="375" y2="50.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="54.0" text-anchor="end" class="lbl-sm">16</text>
+  <line x1="60" y1="50" x2="60" y2="275" stroke="#1e293b" stroke-width="1.4"/>
+  <line x1="60" y1="275" x2="375" y2="275" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="18" y="162.5" text-anchor="middle" class="lbl-sm" transform="rotate(-90 18 162.5)">Час запиту p50, мс</text>
+  <rect x="79.5" y="271.2" width="22" height="3.8" fill="#0f766e" rx="2"/>
+  <text x="90.5" y="266.2" text-anchor="middle" style="font-size:10px;fill:#0f172a;">0.27</text>
+  <rect x="104.5" y="271.3" width="22" height="3.7" fill="#2563eb" rx="2"/>
+  <text x="115.5" y="266.3" text-anchor="middle" style="font-size:10px;fill:#0f172a;">0.26</text>
+  <rect x="129.5" y="268.2" width="22" height="6.8" fill="#d97706" rx="2"/>
+  <text x="140.5" y="263.2" text-anchor="middle" style="font-size:10px;fill:#0f172a;">0.48</text>
+  <text x="112.5" y="293" text-anchor="middle" class="lbl-b">16 (seed)</text>
+  <rect x="184.5" y="271.3" width="22" height="3.7" fill="#0f766e" rx="2"/>
+  <text x="195.5" y="266.3" text-anchor="middle" style="font-size:10px;fill:#0f172a;">0.27</text>
+  <rect x="209.5" y="266.1" width="22" height="8.9" fill="#2563eb" rx="2"/>
+  <text x="220.5" y="261.1" text-anchor="middle" style="font-size:10px;fill:#0f172a;">0.63</text>
+  <rect x="234.5" y="240.1" width="22" height="34.9" fill="#d97706" rx="2"/>
+  <text x="245.5" y="235.1" text-anchor="middle" style="font-size:10px;fill:#0f172a;">2.48</text>
+  <text x="217.5" y="293" text-anchor="middle" class="lbl-b">1 000</text>
+  <rect x="289.5" y="273.0" width="22" height="2.0" fill="#0f766e" rx="2"/>
+  <text x="300.5" y="268.0" text-anchor="middle" style="font-size:10px;fill:#0f172a;">0.13</text>
+  <rect x="314.5" y="258.3" width="22" height="16.7" fill="#2563eb" rx="2"/>
+  <text x="325.5" y="253.3" text-anchor="middle" style="font-size:10px;fill:#0f172a;">1.19</text>
+  <rect x="339.5" y="65.4" width="22" height="209.6" fill="#d97706" rx="2"/>
+  <text x="350.5" y="60.4" text-anchor="middle" style="font-size:10px;fill:#0f172a;">14.90</text>
+  <text x="322.5" y="293" text-anchor="middle" class="lbl-b">10 000</text>
+  <rect x="35" y="309" width="11" height="11" fill="#0f766e" rx="2"/>
+  <text x="50" y="318" style="font-size:11px;fill:#334155;">Діапазон цін (індекс)</text>
+  <rect x="159" y="309" width="11" height="11" fill="#2563eb" rx="2"/>
+  <text x="174" y="318" style="font-size:11px;fill:#334155;">Фільтр категорії</text>
+  <rect x="283" y="309" width="11" height="11" fill="#d97706" rx="2"/>
+  <text x="298" y="318" style="font-size:11px;fill:#334155;">LIKE '%rtx%'</text>
+  <text x="595" y="26" text-anchor="middle" class="title">Ефект індексу idx_products_price (10 000 товарів)</text>
+  <line x1="455" y1="275.0" x2="755" y2="275.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="447" y="279.0" text-anchor="end" class="lbl-sm">0</text>
+  <line x1="455" y1="225.0" x2="755" y2="225.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="447" y="229.0" text-anchor="end" class="lbl-sm">1</text>
+  <line x1="455" y1="175.0" x2="755" y2="175.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="447" y="179.0" text-anchor="end" class="lbl-sm">2</text>
+  <line x1="455" y1="125.0" x2="755" y2="125.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="447" y="129.0" text-anchor="end" class="lbl-sm">3</text>
+  <line x1="455" y1="75.0" x2="755" y2="75.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="447" y="79.0" text-anchor="end" class="lbl-sm">4</text>
+  <line x1="455" y1="50" x2="455" y2="275" stroke="#1e293b" stroke-width="1.4"/>
+  <line x1="455" y1="275" x2="755" y2="275" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="494.0" y="152.6" width="34" height="122.4" fill="#0f766e" rx="2"/>
+  <text x="511.0" y="147.6" text-anchor="middle" class="lbl-sm">2.447</text>
+  <rect x="532.0" y="72.4" width="34" height="202.6" fill="#dc2626" rx="2"/>
+  <text x="549.0" y="67.4" text-anchor="middle" class="lbl-sm">4.051</text>
+  <text x="530.0" y="291" text-anchor="middle" class="lbl-b">Без індексу</text>
+  <text x="530.0" y="306" text-anchor="middle" class="lbl-sm">(scan: 10 001)</text>
+  <rect x="644.0" y="268.4" width="34" height="6.5" fill="#0f766e" rx="2"/>
+  <text x="661.0" y="263.4" text-anchor="middle" class="lbl-sm">0.131</text>
+  <rect x="682.0" y="260.8" width="34" height="14.2" fill="#dc2626" rx="2"/>
+  <text x="699.0" y="255.8" text-anchor="middle" class="lbl-sm">0.284</text>
+  <text x="680.0" y="291" text-anchor="middle" class="lbl-b">З idx_products_price</text>
+  <text x="680.0" y="306" text-anchor="middle" class="lbl-sm">(scan: 15)</text>
+  <rect x="525" y="315" width="11" height="11" fill="#0f766e" rx="2"/>
+  <text x="540" y="324" style="font-size:11px;fill:#334155;">p50 (мс)</text>
+  <rect x="615" y="315" width="11" height="11" fill="#dc2626" rx="2"/>
+  <text x="630" y="324" style="font-size:11px;fill:#334155;">p95 (мс)</text>
+  <text x="400" y="355" text-anchor="middle" class="note">H2 2.5 (MODE=PostgreSQL, QUERY_CACHE_SIZE=0), 60 ітерацій після прогрівання; прискорення діапазонного запиту у 18,7 раза.</text>
+</svg>

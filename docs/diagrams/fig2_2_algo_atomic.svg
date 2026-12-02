@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="860" viewBox="0 0 790 860">
+  <style>
+    text { font-family: Liberation Serif, Times New Roman, Georgia, serif; fill: #0f172a; }
+    .title { font-size: 15px; font-weight: 700; }
+    .sub { font-size: 12.5px; fill: #334155; }
+    .lbl { font-size: 13px; }
+    .lbl-b { font-size: 13px; font-weight: 700; }
+    .lbl-sm { font-size: 11.5px; fill: #334155; }
+    .mono { font-family: Consolas, Courier New, monospace; font-size: 11.5px; }
+    .stereo { font-size: 11.5px; font-style: italic; fill: #334155; }
+    .note { font-size: 11.5px; fill: #475569; }
+  </style>
+  
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+    <marker id="arrow-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="790" height="860" fill="#ffffff"/>
+  <rect x="175" y="16" width="180" height="40" rx="20" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="265.0" y="40.5" text-anchor="middle" class="lbl-b">Початок транзакції</text>
+  <line x1="265" y1="56" x2="265" y2="82" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <polygon points="265,82 415,126 265,170 115,126" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="265" y="122.5" text-anchor="middle" class="lbl">Замовлення з таким</text>
+  <text x="265" y="138.5" text-anchor="middle" class="lbl">idempotencyKey вже існує?</text>
+  <line x1="415" y1="126" x2="505" y2="126" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="458" y="118" text-anchor="middle" class="lbl-sm">Так</text>
+  <rect x="505" y="96" width="245" height="60" rx="0" fill="#f0fdf4" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="627.5" y="113.5" text-anchor="middle" class="lbl">Перевірити власника (403);</text>
+  <text x="627.5" y="130.5" text-anchor="middle" class="lbl">повернути існуючий OrderDetailDto</text>
+  <text x="627.5" y="147.5" text-anchor="middle" class="lbl">без повторного списання</text>
+  <line x1="265" y1="170" x2="265" y2="198" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="281" y="188" class="lbl-sm">Ні</text>
+  <rect x="90" y="198" width="350" height="56" rx="0" fill="#eff6ff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="265.0" y="222.0" text-anchor="middle" class="lbl">Відсортувати productId за зростанням;</text>
+  <text x="265.0" y="239.0" text-anchor="middle" class="lbl">SELECT ... FOR UPDATE (PESSIMISTIC_WRITE)</text>
+  <line x1="265" y1="254" x2="265" y2="282" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <polygon points="265,282 430,328 265,374 100,328" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="265" y="324.5" text-anchor="middle" class="lbl">Усі товари активні та ціна не</text>
+  <text x="265" y="340.5" text-anchor="middle" class="lbl">змінилася (або confirmPriceChange)?</text>
+  <line x1="430" y1="328" x2="505" y2="328" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="466" y="320" text-anchor="middle" class="lbl-sm">Ні</text>
+  <rect x="505" y="298" width="245" height="60" rx="0" fill="#fef2f2" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="627.5" y="315.5" text-anchor="middle" class="lbl">ROLLBACK транзакції;</text>
+  <text x="627.5" y="332.5" text-anchor="middle" class="lbl">404 (неактивний) або</text>
+  <text x="627.5" y="349.5" text-anchor="middle" class="lbl">409 PRICE_CHANGED зі списком змін</text>
+  <line x1="265" y1="374" x2="265" y2="402" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="281" y="392" class="lbl-sm">Так</text>
+  <polygon points="265,402 415,446 265,490 115,446" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="265" y="442.5" text-anchor="middle" class="lbl">Для кожної позиції</text>
+  <text x="265" y="458.5" text-anchor="middle" class="lbl">stock_quantity &gt;= quantity?</text>
+  <line x1="415" y1="446" x2="505" y2="446" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="458" y="438" text-anchor="middle" class="lbl-sm">Ні</text>
+  <rect x="505" y="418" width="245" height="56" rx="0" fill="#fef2f2" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="627.5" y="442.0" text-anchor="middle" class="lbl">ROLLBACK транзакції;</text>
+  <text x="627.5" y="459.0" text-anchor="middle" class="lbl">409 OUT_OF_STOCK (гонка за залишок)</text>
+  <line x1="265" y1="490" x2="265" y2="518" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="281" y="508" class="lbl-sm">Так</text>
+  <rect x="90" y="518" width="350" height="56" rx="0" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="265.0" y="542.0" text-anchor="middle" class="lbl">Списати stock_quantity, зафіксувати unit_price</text>
+  <text x="265.0" y="559.0" text-anchor="middle" class="lbl">і product_name_snapshot у order_items</text>
+  <line x1="265" y1="574" x2="265" y2="600" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <polygon points="265,600 420,644 265,688 110,644" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="265" y="640.5" text-anchor="middle" class="lbl">Якщо вказано промокод —</text>
+  <text x="265" y="656.5" text-anchor="middle" class="lbl">FOR UPDATE і правила валідні?</text>
+  <line x1="420" y1="644" x2="505" y2="644" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="462" y="636" text-anchor="middle" class="lbl-sm">Ні</text>
+  <rect x="505" y="616" width="245" height="56" rx="0" fill="#fef2f2" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="627.5" y="640.0" text-anchor="middle" class="lbl">ROLLBACK транзакції;</text>
+  <text x="627.5" y="657.0" text-anchor="middle" class="lbl">400 INVALID_PROMO_CODE</text>
+  <line x1="265" y1="688" x2="265" y2="716" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="281" y="706" class="lbl-sm">Так</text>
+  <rect x="90" y="716" width="350" height="52" rx="0" fill="#f0fdf4" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="265.0" y="738.0" text-anchor="middle" class="lbl">Оновити used_count, зберегти Order,</text>
+  <text x="265.0" y="755.0" text-anchor="middle" class="lbl">COMMIT; повернути 201 / OrderDetailDto</text>
+  <line x1="265" y1="768" x2="265" y2="794" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <polyline points="750,126 772,126 772,814 355,814" fill="none" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="750" y1="328" x2="772" y2="328" stroke="#1e293b" stroke-width="1.2"/>
+  <line x1="750" y1="446" x2="772" y2="446" stroke="#1e293b" stroke-width="1.2"/>
+  <line x1="750" y1="644" x2="772" y2="644" stroke="#1e293b" stroke-width="1.2"/>
+  <rect x="175" y="794" width="180" height="40" rx="20" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="265.0" y="818.5" text-anchor="middle" class="lbl-b">Кінець транзакції</text>
+  <text x="395" y="852" text-anchor="middle" class="note">Інваріант: stock_quantity ≥ 0 (CHECK у БД); блокування в порядку зростання ID запобігає взаємоблокуванню (deadlock).</text>
+</svg>

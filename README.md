@@ -127,5 +127,5 @@ k6 run evidence/k6-catalog-load-test.js
 - `src/main/java/ua/op/pcstore/controller/` — MVC-контролери Thymeleaf та JSON API кошика/замовлень
 - `src/main/java/ua/op/pcstore/config/` — Spring Security (Argon2id, CSRF, RBAC), ідемпотентний сидер
 - `src/main/resources/db/migration/` — міграції Flyway (`V1__init_schema.sql`, `V2__seed_catalog.sql`)
-- `docs/` — архітектура, матриця доступу, діаграми (Mermaid/PlantUML)
+- `docs/` — архітектура, матриця доступу, вихідні SVG/PNG-діаграми (`docs/diagrams/`) та пояснювальна записка
 - `evidence/` — скрипт k6, шаблон протоколу тестування та матриця простежуваності вимог

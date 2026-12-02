@@ -180,9 +180,9 @@ class OrderServiceUnitTest {
                 .lineTotal(gpu.getPrice().multiply(BigDecimal.valueOf(2)))
                 .build());
 
-        when(orderRepository.findWithDetailsById(77L)).thenReturn(Optional.of(order));
+        when(orderRepository.findByIdForUpdate(77L)).thenReturn(Optional.of(order));
         when(productRepository.findAllByIdInForUpdate(List.of(4L))).thenReturn(List.of(gpu));
-        when(orderRepository.save(any(Order.class))).thenAnswer(inv -> inv.getArgument(0));
+        when(orderRepository.saveAndFlush(any(Order.class))).thenAnswer(inv -> inv.getArgument(0));
 
         OrderDetailDto cancelled = orderService.cancelOrder(77L, 10L, false);
 
@@ -199,7 +199,7 @@ class OrderServiceUnitTest {
                 .status(OrderStatus.SHIPPED)
                 .paymentStatus(PaymentStatus.SIMULATED_PAID)
                 .build();
-        when(orderRepository.findWithDetailsById(88L)).thenReturn(Optional.of(shipped));
+        when(orderRepository.findByIdForUpdate(88L)).thenReturn(Optional.of(shipped));
 
         assertThatThrownBy(() -> orderService.cancelOrder(88L, 10L, false))
                 .isInstanceOf(InvalidOrderStatusException.class);
@@ -287,8 +287,8 @@ class OrderServiceUnitTest {
                 .lineTotal(gpu.getPrice())
                 .build());
 
-        when(orderRepository.findWithDetailsById(77L)).thenReturn(Optional.of(order));
-        when(orderRepository.save(any(Order.class))).thenAnswer(inv -> inv.getArgument(0));
+        when(orderRepository.findByIdForUpdate(77L)).thenReturn(Optional.of(order));
+        when(orderRepository.saveAndFlush(any(Order.class))).thenAnswer(inv -> inv.getArgument(0));
 
         assertThatThrownBy(() -> orderService.simulatePayment(77L, 999L))
                 .isInstanceOf(OrderAccessDeniedException.class);

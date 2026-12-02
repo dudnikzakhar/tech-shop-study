@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="490" viewBox="0 0 760 490">
+  <style>
+    text { font-family: Liberation Serif, Times New Roman, Georgia, serif; fill: #0f172a; }
+    .title { font-size: 15px; font-weight: 700; }
+    .sub { font-size: 12.5px; fill: #334155; }
+    .lbl { font-size: 13px; }
+    .lbl-b { font-size: 13px; font-weight: 700; }
+    .lbl-sm { font-size: 11.5px; fill: #334155; }
+    .mono { font-family: Consolas, Courier New, monospace; font-size: 11.5px; }
+    .stereo { font-size: 11.5px; font-style: italic; fill: #334155; }
+    .note { font-size: 11.5px; fill: #475569; }
+  </style>
+  
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+    <marker id="arrow-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="490" fill="#ffffff"/>
+  <rect x="95" y="22" width="550" height="82" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="370.0" y="46" text-anchor="middle" class="lbl-b">Подання (Presentation Layer)</text>
+  <text x="370.0" y="68" text-anchor="middle" class="lbl-sm">Thymeleaf-шаблони (16), styles.css, cart.js; Контролери: CatalogController, CartController,</text>
+  <text x="370.0" y="88" text-anchor="middle" class="lbl-sm">OrderController, AuthController, AdminProductController; DTO запитів, відповідей та помилок</text>
+  <rect x="95" y="136" width="550" height="82" fill="#eff6ff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="370.0" y="160" text-anchor="middle" class="lbl-b">Прикладний шар (Application / Service Layer)</text>
+  <text x="370.0" y="182" text-anchor="middle" class="lbl-sm">Координація сценаріїв і транзакцій (@Transactional): CatalogService, CartService,</text>
+  <text x="370.0" y="202" text-anchor="middle" class="lbl-sm">OrderService, PromoCodeService, AdminProductService, UserService; перевірка прав доступу</text>
+  <rect x="95" y="250" width="550" height="82" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="370.0" y="274" text-anchor="middle" class="lbl-b">Предметні правила (Domain Layer)</text>
+  <text x="370.0" y="296" text-anchor="middle" class="lbl-sm">Сутності та інваріанти: Product (decreaseStock, restoreStock, @Version), Order, OrderItem,</text>
+  <text x="370.0" y="316" text-anchor="middle" class="lbl-sm">PromoCode (calculateDiscount, isExpired, isExhausted), OrderStatus (машина станів), User</text>
+  <rect x="95" y="368" width="550" height="82" fill="#f0fdf4" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="370.0" y="392" text-anchor="middle" class="lbl-b">Інфраструктурні адаптери (Infrastructure Layer)</text>
+  <text x="370.0" y="414" text-anchor="middle" class="lbl-sm">Репозиторії Spring Data JPA (ProductRepository з PESSIMISTIC_WRITE, OrderRepository,</text>
+  <text x="370.0" y="434" text-anchor="middle" class="lbl-sm">PromoCodeRepository), міграції Flyway (V1/V2), SecurityConfig (Argon2id), SLF4J, Actuator</text>
+  <line x1="370" y1="104" x2="370" y2="136" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="382" y="124" class="lbl-sm">виклик сценарію (DTO)</text>
+  <line x1="370" y1="218" x2="370" y2="250" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="382" y="238" class="lbl-sm">виконання предметних правил</text>
+  <polyline points="645,177 695,177 695,409 645,409" fill="none" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="703" y="295" class="lbl-sm" transform="rotate(90 703 295)" text-anchor="middle">звернення через інтерфейси репозиторіїв</text>
+  <text x="380" y="474" text-anchor="middle" class="note">Усі 4 логічні шари виконуються в межах єдиного процесу JVM; контролери не містять SQL-запитів і бізнес-логіки.</text>
+</svg>

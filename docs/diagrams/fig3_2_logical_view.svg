@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520">
+  <style>
+    text { font-family: Liberation Serif, Times New Roman, Georgia, serif; fill: #0f172a; }
+    .title { font-size: 15px; font-weight: 700; }
+    .sub { font-size: 12.5px; fill: #334155; }
+    .lbl { font-size: 13px; }
+    .lbl-b { font-size: 13px; font-weight: 700; }
+    .lbl-sm { font-size: 11.5px; fill: #334155; }
+    .mono { font-family: Consolas, Courier New, monospace; font-size: 11.5px; }
+    .stereo { font-size: 11.5px; font-style: italic; fill: #334155; }
+    .note { font-size: 11.5px; fill: #475569; }
+  </style>
+  
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+    </marker>
+    <marker id="arrow-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="520" fill="#ffffff"/>
+  <rect x="190" y="20" width="380" height="56" rx="0" fill="#f8fafc" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="380.0" y="44.0" text-anchor="middle" class="lbl-b">Користувач</text>
+  <text x="380.0" y="61.0" text-anchor="middle" class="lbl-b">Гість, Покупець (CLIENT) або Адміністратор (ADMIN)</text>
+  <line x1="380" y1="76" x2="380" y2="112" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="392" y="99" class="lbl-sm">дія в інтерфейсі / відображення результату</text>
+  <rect x="170" y="112" width="420" height="60" rx="0" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="380.0" y="138.0" text-anchor="middle" class="lbl">Веббраузер (Клієнтська частина)</text>
+  <text x="380.0" y="155.0" text-anchor="middle" class="lbl">HTML5 + CSS Grid/Flex (styles.css) + cart.js (fetch JSON + CSRF)</text>
+  <line x1="380" y1="172" x2="380" y2="216" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="392" y="198" class="lbl-sm">HTTP / HTTPS (HTML-форми, JSON /api/cart/**, /api/orders)</text>
+  <rect x="70" y="216" width="620" height="162" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="380" y="240" text-anchor="middle" class="title">Довірена серверна частина (Spring Boot 4.2.0 — Модульний моноліт)</text>
+  <rect x="100" y="256" width="265" height="102" rx="0" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="232.5" y="286.0" text-anchor="middle" class="lbl">Spring Security 7 + MVC / API</text>
+  <text x="232.5" y="303.0" text-anchor="middle" class="lbl">Argon2id, HttpOnly сесія PCSTORE_SID,</text>
+  <text x="232.5" y="320.0" text-anchor="middle" class="lbl">CSRF, RBAC (CLIENT / ADMIN),</text>
+  <text x="232.5" y="337.0" text-anchor="middle" class="lbl">Thymeleaf + DTO валідація</text>
+  <rect x="395" y="256" width="265" height="102" rx="0" fill="#eff6ff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="527.5" y="286.0" text-anchor="middle" class="lbl">Прикладні сервіси та домен</text>
+  <text x="527.5" y="303.0" text-anchor="middle" class="lbl">CatalogService, CartService, OrderService,</text>
+  <text x="527.5" y="320.0" text-anchor="middle" class="lbl">PromoCodeService, AdminProductService,</text>
+  <text x="527.5" y="337.0" text-anchor="middle" class="lbl">PESSIMISTIC_WRITE + @Version</text>
+  <line x1="365" y1="307" x2="395" y2="307" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="380" y1="378" x2="380" y2="418" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="392" y="402" class="lbl-sm">контрольований JDBC / HikariCP (Spring Data JPA + Flyway)</text>
+  <rect x="160" y="418" width="440" height="68" rx="0" fill="#f0fdf4" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="380.0" y="439.5" text-anchor="middle" class="lbl-b">Приватне реляційне сховище даних</text>
+  <text x="380.0" y="456.5" text-anchor="middle" class="lbl-b">PostgreSQL 16 (Docker, 127.0.0.1:5432) або H2 (профіль dev)</text>
+  <text x="380.0" y="473.5" text-anchor="middle" class="lbl-b">PK, FK, UNIQUE(idempotency_key), CHECK(stock_quantity &gt;= 0), індекси</text>
+  <text x="380" y="508" text-anchor="middle" class="note">Браузер не має прямого доступу до СКБД; усі перевірки цін, залишків і прав доступу виконуються в довіреній серверній частині.</text>
+</svg>
